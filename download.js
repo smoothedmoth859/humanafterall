@@ -6,7 +6,9 @@
      files    the files attached to that release (parts + installer)
      version  shown on the badge
      size     shown next to the platform
-   The big button opens the release page (all files listed there),
+     setup    optional one-file installer attached to the release: the big button
+              downloads it directly (it fetches and unpacks the parts by itself)
+   Without "setup" the big button opens the release page (all files listed there),
    below it every file gets its own direct link.
    Alternative: put one direct link into "url" (Google Drive, own server …);
    it then replaces the GitHub links.
@@ -15,6 +17,7 @@
 window.HAA_DOWNLOAD = {
   repo: "smoothedmoth859/humanafterall",
   tag: "v0.2",
+  setup: "HumanAfterAll_Setup.bat",
   files: [
     "HumanAfterAll_v0.2.zip.001",
     "HumanAfterAll_v0.2.zip.002",
@@ -22,7 +25,7 @@ window.HAA_DOWNLOAD = {
   ],
   url: "",
   version: "v0.2 Playtest",
-  size: "2.4 GB · 2 parts"
+  size: "2.4 GB"
 };
 
 (function () {
@@ -42,7 +45,12 @@ window.HAA_DOWNLOAD = {
     if (ver && cfg.version) ver.textContent = cfg.version;
     if (size) size.textContent = cfg.size || '';
     if (ready) {
-      btn.href = single ? cfg.url : 'https://github.com/' + repo + '/releases/tag/' + encodeURIComponent(cfg.tag);
+      var base = 'https://github.com/' + repo + '/releases';
+      if (single) btn.href = cfg.url;
+      else if (cfg.setup) btn.href = base + '/download/' + encodeURIComponent(cfg.tag) + '/' + encodeURIComponent(cfg.setup);
+      else btn.href = base + '/tag/' + encodeURIComponent(cfg.tag);
+      // a direct file download needs no new tab
+      if (!single && cfg.setup) btn.removeAttribute('target'); else btn.setAttribute('target', '_blank');
       btn.classList.remove('is-disabled');
       btn.removeAttribute('aria-disabled');
     } else {
