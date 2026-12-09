@@ -16,15 +16,15 @@
    ═══════════════════════════════════════════════════════════ */
 window.HAA_DOWNLOAD = {
   repo: "smoothedmoth859/humanafterall",
-  tag: "v0.2",
+  tag: "v0.3",
   setup: "HumanAfterAll_Setup.bat",
   files: [
-    "HumanAfterAll_v0.2.zip.001",
-    "HumanAfterAll_v0.2.zip.002",
+    "HumanAfterAll_v0.3.zip.001",
+    "HumanAfterAll_v0.3.zip.002",
     "Installieren.bat"
   ],
   url: "",
-  version: "v0.2 Playtest",
+  version: "v0.3 Playtest",
   size: "2.4 GB"
 };
 
@@ -54,7 +54,7 @@ window.HAA_DOWNLOAD = {
       btn.classList.remove('is-disabled');
       btn.removeAttribute('aria-disabled');
     } else {
-      btn.href = '#playtest';
+      btn.href = '#download';
       btn.classList.add('is-disabled');
       btn.setAttribute('aria-disabled', 'true');
     }
@@ -74,16 +74,9 @@ window.HAA_DOWNLOAD = {
       }
       parts.hidden = files.length === 0;
     }
-    if (note) {
-      var key = ready ? 'pt.note.ready' : 'pt.note.soon';
-      note.setAttribute('data-t', key);
-      var lang = document.documentElement.lang || 'en';
-      var dict = window.HAA_TRANSLATIONS && (window.HAA_TRANSLATIONS[lang] || window.HAA_TRANSLATIONS.en);
-      if (dict && dict[key]) note.textContent = dict[key];
-    }
+    var hv = document.getElementById('heroVersion');
+    if (hv && cfg.tag) hv.textContent = cfg.tag;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();
-  // keep the note in the chosen language when the visitor switches it
-  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

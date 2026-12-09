@@ -1,956 +1,345 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Human After All — Official Game Development Blog. Track development updates, technical features, and pre-alpha logs for the tactical survival sandbox." />
-  <meta name="theme-color" content="#080808" />
-  <meta property="og:title" content="HUMAN AFTER ALL — Development Blog" />
-  <meta property="og:description" content="Official development updates for the tactical survival sandbox game." />
-  <meta property="og:type" content="website" />
-  <title data-t="doc.title">HUMAN AFTER ALL — Development Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Human After All – Survival-Spiel · Playtest</title>
+  <meta name="description" content="Human After All ist ein Survival-Spiel in offener Welt – allein entwickelt. Kostenloser Playtest für Windows, zusammen spielbar mit Freunden." />
+  <meta property="og:title" content="Human After All – Playtest" />
+  <meta property="og:description" content="Survival in offener Welt. Fahrzeuge, Basisbau, Koop über Steam. Kostenloser Playtest für Windows." />
+  <meta property="og:image" content="assets/shots/town.jpg" />
+  <link rel="icon" href="assets/images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300;1,400&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- GLOBAL PARTICLE CANVAS -->
-  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-logo" aria-label="Human After All – nach oben"><img src="assets/images/logo-sm.png" alt="Human After All" /></a>
+    <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
+      <a href="#spiel">Das Spiel</a>
+      <a href="#features">Features</a>
+      <a href="#bilder">Bilder</a>
+      <a href="#beta">Beta</a>
+      <a href="#tipps">Steuerung</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#download" class="btn btn-sm">Download</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
 
-  <!-- RED FLICKER LAYER -->
-  <div id="globalFlicker" class="global-flicker" aria-hidden="true"></div>
+<main id="top">
 
-  <!-- ══════════════════════════════════ NAV ══ -->
-  <nav id="navbar" class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <!-- Logo: Text version for nav (small) -->
-      <a href="#home" class="nav-logo" id="navLogo" aria-label="Human After All — Home" data-t-aria="nav.logoAria">
-        <img src="assets/images/logo.png" alt="Human After All" class="nav-logo-img" />
-      </a>
+  <section class="hero">
+    <img class="hero-bg" src="assets/shots/forest.jpg" alt="" />
+    <div class="hero-shade"></div>
+    <div class="wrap hero-content">
+      <img class="hero-logo" src="assets/images/logo-sm.png" alt="Human After All" />
+      <p class="hero-lead">Survival in einer verlassenen Küstenregion. Allein oder zusammen mit Freunden.</p>
+      <div class="hero-actions">
+        <a href="#download" class="btn">Playtest herunterladen</a>
+        <a href="https://discord.gg/Yp3UGKtpbr" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
+      </div>
+      <p class="hero-meta"><span id="heroVersion">v0.3</span> · Windows 10/11 · kostenlos</p>
+    </div>
+  </section>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" data-t-aria="nav.hamburger">
-        <span></span><span></span><span></span>
-      </button>
+  <section class="section" id="spiel">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Das Spiel</p>
+        <h2>Ein Soloprojekt</h2>
+      </div>
+      <div class="about-text">
+        <p>Human After All ist ein Survival-Spiel, das ich alleine entwickle. Du startest mit nichts in einer bewaldeten Küstenregion, suchst Essen, Wasser, Kleidung und Waffen, baust dir eine Basis und versuchst, gegen Infizierte, Kälte und andere Spieler zu überleben.</p>
+        <p>Das Spiel ist in einer frühen Testphase. Die Playtest-Versionen hier sind zum Ausprobieren mit Freunden gedacht – Fehler gehören dazu, Rückmeldungen helfen sehr.</p>
+      </div>
+    </div>
+  </section>
 
-      <ul class="nav-links" id="navLinks" role="list">
-        <li><a href="#home"      class="nav-link" data-section="home" data-t="nav.home">Home</a></li>
-        <li><a href="#features"  class="nav-link" data-section="features" data-t="nav.mechanics">Mechanics</a></li>
-        <li><a href="#world"     class="nav-link" data-section="world" data-t="nav.world">World</a></li>
-        <li><a href="#media"     class="nav-link" data-section="media" data-t="nav.media">Media</a></li>
-        <li><a href="#roadmap"   class="nav-link" data-section="roadmap" data-t="nav.roadmap">Roadmap</a></li>
-        <li><a href="#playtest"  class="nav-link" data-section="playtest" data-t="nav.playtest">Playtest</a></li>
-        <li><a href="#news"      class="nav-link" data-section="news" data-t="nav.news">Devlog</a></li>
-        <li><a href="#faq"       class="nav-link" data-section="faq" data-t="nav.faq">FAQ</a></li>
-        <li><a href="#community" class="nav-link" data-section="community" data-t="nav.community">Community</a></li>
+  <section class="section section-tight" id="features">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2>Was im Spiel steckt</h2>
+    </div>
+
+    <div class="wrap row">
+      <div class="row-media"><img src="assets/shots/police.jpg" alt="Polizeiwagen im Wald" loading="lazy" /></div>
+      <div class="row-text">
+        <span class="tag">Neu in v0.3</span>
+        <h3>Fahrzeuge</h3>
+        <p>Sieben fahrbare Fahrzeugtypen, vom Kleinwagen über Transporter und Polizeiwagen bis zum Linienbus. Tür öffnen, einsteigen, Zündung an, Gänge schalten.</p>
+        <ul class="list">
+          <li>Polizeiwagen mit Sirene und Blaulicht</li>
+          <li>Im Bus laufen Mitfahrer frei herum, während einer fährt</li>
+          <li>Unfälle hinterlassen Spuren: Stoßstangen und Lichter fallen ab</li>
+          <li>Der Kühler kann lecken – mit Klebeband oder Epoxid flicken, Wasser nachfüllen, mit dem Kanister tanken</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap row row-flip">
+      <div class="row-media"><img src="assets/shots/town.jpg" alt="Ortschaft im Wald von oben" loading="lazy" /></div>
+      <div class="row-text">
+        <h3>Die Welt</h3>
+        <p>Eine große Waldregion an der Küste mit Dörfern, Tankstellen, Höfen und Strand. Häuser, Garagen und Autos lassen sich durchsuchen.</p>
+        <ul class="list">
+          <li>Wechselndes Wetter mit Regen und Sturm</li>
+          <li>Tag und Nacht – nachts brauchst du eine Taschenlampe</li>
+          <li>Schwimmen im Meer</li>
+          <li>Versorgungsabwürfe aus dem Transportflugzeug</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap row">
+      <div class="row-media"><img src="assets/shots/storm.jpg" alt="Straße bei Sturm" loading="lazy" /></div>
+      <div class="row-text">
+        <h3>Überleben</h3>
+        <p>Hunger, Durst und Körpertemperatur musst du im Blick behalten. Nässe und Kälte setzen dir zu, Lebensmittel verderben.</p>
+        <ul class="list">
+          <li>Beeren und Pilze sammeln, Dosen und Wasser finden</li>
+          <li>Kleidung schützt vor Kälte, Helme und Westen vor Treffern</li>
+          <li>Infizierte in der ganzen Welt</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap cards">
+      <article class="card">
+        <h4>Bauen</h4>
+        <p>Bäume fällen, Stämme sägen, Bretter herstellen. Fundamente, Wände, Türrahmen und Decken setzen und von Holz auf Metallblech aufwerten. Zugang per Schloss und Berechtigung.</p>
+      </article>
+      <article class="card">
+        <h4>Raiden</h4>
+        <p>Sprengsatz und C4 öffnen fremde Basen. Türen sind die Schwachstelle, Wände halten deutlich mehr aus.</p>
+      </article>
+      <article class="card">
+        <h4>Waffen</h4>
+        <p>AKM, G36C, MP5 mit Anbauteilen, Pistole und Doppelflinte. Dazu Handgranaten, Rauchgranaten und Nahkampf.</p>
+      </article>
+      <article class="card">
+        <h4>Bergbau</h4>
+        <p>Mit der Spitzhacke Felsbrocken abbauen, Erz sammeln und im Schmelzofen weiterverarbeiten.</p>
+      </article>
+      <article class="card">
+        <h4>Zusammen spielen</h4>
+        <p>Beitreten per Lobby-Code über Steam, ohne Router-Einstellungen. Gruppen mit Namen, Entfernung und Lebensbalken.</p>
+      </article>
+      <article class="card">
+        <h4>Sprachchat</h4>
+        <p>Spieler in der Nähe hören dich direkt. Über das Funkgerät erreichst du alle auf demselben Kanal.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="bilder">
+    <div class="wrap">
+      <p class="eyebrow">Bilder</p>
+      <h2>Aus dem Spiel</h2>
+      <p class="sub">Aufnahmen aus der aktuellen Version.</p>
+      <div class="gallery" id="gallery">
+        <a href="assets/shots/town.jpg" class="g g-wide"><img src="assets/shots/town.jpg" alt="Ortschaft von oben" loading="lazy" /></a>
+        <a href="assets/shots/bus.jpg" class="g"><img src="assets/shots/bus.jpg" alt="Linienbus" loading="lazy" /></a>
+        <a href="assets/shots/sedan.jpg" class="g"><img src="assets/shots/sedan.jpg" alt="Limousine und Bus" loading="lazy" /></a>
+        <a href="assets/shots/van.jpg" class="g"><img src="assets/shots/van.jpg" alt="Transporter" loading="lazy" /></a>
+        <a href="assets/shots/bus-side.jpg" class="g"><img src="assets/shots/bus-side.jpg" alt="Bus im Abendlicht" loading="lazy" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="beta">
+    <div class="wrap">
+      <p class="eyebrow">Beta</p>
+      <h2>Was dich erwartet</h2>
+      <p class="sub">Das hier ist eine frühe Testversion.</p>
+      <div class="cols">
+        <div>
+          <h4>Funktioniert</h4>
+          <ul class="list">
+            <li>Koop über Steam mit Lobby-Code, zu dritt getestet</li>
+            <li>Plündern, Inventar, Kleidung, Waffen</li>
+            <li>Basisbau mit Holz und Metall, Raiden</li>
+            <li>Fahrzeuge fahren, Schäden, Tanken</li>
+            <li>Wetter, Tag und Nacht, Sprachchat</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Noch wackelig</h4>
+          <ul class="list">
+            <li>Bugs und Abstürze sind möglich</li>
+            <li>Reparaturen am Auto und der Bus mit Mitfahrern sind neu und kaum getestet</li>
+            <li>Braucht einen spieletauglichen PC</li>
+            <li>Mit neuen Versionen kann sich der Fortschritt ändern</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Als Nächstes</h4>
+          <ul class="list">
+            <li>Mehr Waffen-Animationen</li>
+            <li>Herstellen an der Werkbank</li>
+            <li>Verbände und Heilung</li>
+            <li>Autowracks am Straßenrand</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap dl">
+      <div class="dl-main">
+        <p class="eyebrow">Playtest</p>
+        <h2>Download</h2>
+        <div class="dl-meta">
+          <span class="badge" id="ptVersion">v0.3 Playtest</span>
+          <span>Windows 10/11 · 64-bit</span>
+          <span id="ptSize">2.4 GB</span>
+        </div>
+        <a href="#download" class="btn btn-lg is-disabled" id="ptDownloadBtn" aria-disabled="true">Spiel herunterladen</a>
+        <p class="note" id="ptNote">Lädt <strong>HumanAfterAll_Setup.bat</strong>. Ein Doppelklick darauf lädt das Spiel, entpackt es und legt eine Verknüpfung auf den Desktop.</p>
+        <details class="parts" id="ptParts" hidden>
+          <summary>Einzelne Dateien</summary>
+          <ul id="ptPartsList"></ul>
+        </details>
+
+        <table class="specs">
+          <tr><th>Grafikkarte</th><td>GTX 1660 / RX 5600 XT, 6 GB VRAM</td></tr>
+          <tr><th>Arbeitsspeicher</th><td>16 GB</td></tr>
+          <tr><th>Speicher</th><td>ca. 5 GB auf SSD, 10 GB frei zum Installieren</td></tr>
+          <tr><th>Sonstiges</th><td>Steam muss laufen (kostenloses Konto reicht)</td></tr>
+        </table>
+      </div>
+
+      <ol class="steps">
         <li>
-          <a href="https://discord.gg/Yp3UGKtpbr" class="nav-link nav-discord-link" id="navDiscordLink" target="_blank" rel="noopener" data-t="nav.discord">
-            <svg width="15" height="12" viewBox="0 0 18 14" fill="currentColor" aria-hidden="true"><path d="M15.254 1.167A14.775 14.775 0 0 0 11.543 0c-.173.316-.374.74-.512 1.077a13.64 13.64 0 0 0-4.062 0A10.97 10.97 0 0 0 6.457 0 14.788 14.788 0 0 0 2.742 1.17C.395 4.713-.242 8.166.076 11.57A14.918 14.918 0 0 0 4.622 14c.37-.505.7-1.04.983-1.603a9.64 9.64 0 0 1-1.548-.755c.13-.096.257-.196.38-.3 2.99 1.397 6.232 1.397 9.187 0 .124.104.25.204.38.3-.492.3-1.013.553-1.549.756.284.562.613 1.098.983 1.602a14.893 14.893 0 0 0 4.548-2.432c.373-3.948-.636-7.369-2.732-10.4ZM6.012 9.48c-.878 0-1.596-.816-1.596-1.814 0-.998.703-1.815 1.596-1.815.893 0 1.609.817 1.596 1.815 0 .998-.703 1.814-1.596 1.814Zm5.976 0c-.877 0-1.595-.816-1.595-1.814 0-.998.703-1.815 1.595-1.815.893 0 1.61.817 1.596 1.815 0 .998-.703 1.814-1.596 1.814Z"/></svg>
-            Discord
-          </a>
+          <h4>Installieren</h4>
+          <p>Setup-Datei starten. Falls Windows warnt: „Weitere Informationen“ → „Trotzdem ausführen“.</p>
         </li>
-      </ul>
+        <li>
+          <h4>Steam starten</h4>
+          <p>Auf jedem PC muss Steam laufen und angemeldet sein. Alle brauchen dieselbe Version.</p>
+        </li>
+        <li>
+          <h4>Welt hosten</h4>
+          <p>PLAY → Welt wählen → „Mit Freunden“. Der Lobby-Code steht im Chat und im Pausenmenü und liegt schon in der Zwischenablage.</p>
+        </li>
+        <li>
+          <h4>Beitreten</h4>
+          <p>Freunde tippen den Code unten links ins Feld „Lobby-Code“ und klicken „Beitreten“. Im Spiel mit <kbd>P</kbd> eine Gruppe bilden.</p>
+        </li>
+      </ol>
     </div>
-  </nav>
-
-  <!-- ══════════════════════════════════ HERO ══ -->
-  <section id="home" class="hero" aria-label="Hero">
-
-    <!-- Background layers -->
-    <div class="hero-bg-wrap" aria-hidden="true">
-      <div class="hero-bg-img" id="heroBgImg"></div>
-      <div class="hero-bg-color"></div>
-      <div class="hero-overlay-gradient"></div>
-      <div class="hero-vignette"></div>
-      <div class="hero-scanlines"></div>
-      <div class="hero-flicker" id="heroFlicker"></div>
-    </div>
-
-    <!-- Smoke / fog layers -->
-    <div class="smoke-layer" aria-hidden="true">
-      <div class="smoke s1"></div>
-      <div class="smoke s2"></div>
-      <div class="smoke s3"></div>
-      <div class="smoke s4"></div>
-    </div>
-
-    <!-- Ground fog -->
-    <div class="ground-fog" aria-hidden="true">
-      <div class="fog-band f1"></div>
-      <div class="fog-band f2"></div>
-    </div>
-
-    <!-- Floating embers -->
-    <div class="embers" aria-hidden="true">
-      <span class="e"></span><span class="e"></span><span class="e"></span>
-      <span class="e"></span><span class="e"></span><span class="e"></span>
-      <span class="e"></span><span class="e"></span><span class="e"></span>
-      <span class="e"></span><span class="e"></span><span class="e"></span>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-eyebrow fade-up" style="--d:0.1s">
-        <span class="eyebrow-dash"></span>
-        <span class="eyebrow-text" data-t="hero.eyebrow">Official Development Blog</span>
-        <span class="eyebrow-dash"></span>
-      </div>
-
-      <!-- MAIN GAME LOGO — Branding image logo with high quality and mouse drift -->
-      <div class="hero-logo-wrap fade-up" style="--d:0.25s" aria-label="HUMAN AFTER ALL" data-t-aria="hero.logoAria">
-        <img src="assets/images/logo.png" alt="Human After All logo" class="hero-logo-img" />
-      </div>
-
-      <p class="hero-tagline fade-up" style="--d:0.65s" data-t="hero.tagline">
-        A tactical, sandbox survival game in active development.
-      </p>
-
-      <div class="hero-cta fade-up" style="--d:0.85s">
-        <a href="#" class="btn btn-primary" id="wishlistBtn" data-t="hero.wishlist">
-          <span class="btn-bg-glow"></span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          Wishlist Now
-        </a>
-        <a href="#" class="btn btn-ghost" id="trailerBtn" data-t="hero.trailer">
-          <span class="btn-play-ring">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-          Watch Trailer
-        </a>
-      </div>
-
-      <div class="hero-platforms fade-up" style="--d:1.05s">
-        <span class="plat">PC</span>
-        <span class="plat-dot">·</span>
-        <span class="plat">PS5</span>
-        <span class="plat-dot">·</span>
-        <span class="plat">Xbox Series X|S</span>
-      </div>
-    </div>
-
-    <div class="hero-scroll fade-up" style="--d:1.3s" aria-hidden="true">
-      <div class="scroll-mouse">
-        <div class="scroll-wheel"></div>
-      </div>
-      <span class="scroll-label" data-t="hero.scroll">SCROLL</span>
-    </div>
-
-    <!-- Bottom gradient fade to sections -->
-    <div class="hero-bottom-fade" aria-hidden="true"></div>
   </section>
 
-  <!-- ══════════════════════════════════ MECHANICS ══ -->
-  <section id="features" class="features section-pad" aria-labelledby="features-heading">
-    <div class="noise-texture" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="feat.eyebrow">Key Pillars</p>
-        <h2 class="section-title reveal" id="features-heading" data-t="feat.title">Project Scope</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-      </header>
-
-      <div class="features-grid">
-
-        <article class="feat-card reveal" style="--cd:0s" id="feat-survive">
-          <div class="feat-card-glow"></div>
-          <div class="feat-num">01</div>
-          <div class="feat-icon-box">
-            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="28" cy="16" r="8" stroke="currentColor" stroke-width="2"/>
-              <path d="M10 52c0-9.941 8.059-18 18-18s18 8.059 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M18 36l-4 8M38 36l4 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
-              <circle cx="28" cy="48" r="2" fill="currentColor" opacity=".3"/>
-            </svg>
-          </div>
-          <h3 class="feat-title" data-t="feat.survive.title">SURVIVE</h3>
-          <p class="feat-desc" data-t="feat.survive.desc">Manage hydration, energy, and body temperature. Every bullet, calorie, and drop of clean water counts.</p>
-          <div class="feat-card-border"></div>
-        </article>
-
-        <article class="feat-card feat-card-center reveal" style="--cd:0.12s" id="feat-explore">
-          <div class="feat-card-glow feat-glow-center"></div>
-          <div class="feat-badge" data-t="feat.explore.badge">CORE PILLAR</div>
-          <div class="feat-num">02</div>
-          <div class="feat-icon-box">
-            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="28" cy="28" r="18" stroke="currentColor" stroke-width="2"/>
-              <path d="M28 10v4M28 42v4M10 28h4M42 28h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
-              <circle cx="28" cy="28" r="4" fill="currentColor"/>
-              <path d="M28 28l7-12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
-            </svg>
-          </div>
-          <h3 class="feat-title" data-t="feat.explore.title">EXPLORE</h3>
-          <p class="feat-desc" data-t="feat.explore.desc">Navigate high-risk industrial zones, military facilities, and dynamic radiation sectors. Scavenge high-tier gear and build base shelters.</p>
-          <div class="feat-card-border"></div>
-        </article>
-
-        <article class="feat-card reveal" style="--cd:0.24s" id="feat-choose">
-          <div class="feat-card-glow"></div>
-          <div class="feat-num">03</div>
-          <div class="feat-icon-box">
-            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M28 8v8M28 40v8M8 28h8M40 28h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".4"/>
-              <circle cx="28" cy="28" r="10" stroke="currentColor" stroke-width="2"/>
-              <circle cx="28" cy="28" r="3" fill="currentColor"/>
-              <path d="M16 16l5 5M35 35l5 5M16 40l5-5M35 21l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
-            </svg>
-          </div>
-          <h3 class="feat-title" data-t="feat.engage.title">ENGAGE</h3>
-          <p class="feat-desc" data-t="feat.engage.desc">Defend your stash from other players. Engage in high-stakes tactical combat with realistic ballistics, weapon modification, and full-loot extraction.</p>
-          <div class="feat-card-border"></div>
-        </article>
-
+  <section class="section section-alt" id="tipps">
+    <div class="wrap cols cols-2">
+      <div>
+        <p class="eyebrow">Steuerung</p>
+        <h2>Tasten</h2>
+        <table class="keys">
+          <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Laufen</td></tr>
+          <tr><td><kbd>Shift</kbd></td><td>Sprinten</td></tr>
+          <tr><td><kbd>C</kbd> / <kbd>Leertaste</kbd></td><td>Ducken / Springen</td></tr>
+          <tr><td><kbd>Q</kbd> <kbd>E</kbd></td><td>Lehnen</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Benutzen, Türen, Einsteigen</td></tr>
+          <tr><td><kbd>Tab</kbd></td><td>Inventar</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Nachladen</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Chat</td></tr>
+          <tr><td><kbd>Feststell</kbd> halten</td><td>Sprechen (Nähe)</td></tr>
+          <tr><td><kbd>V</kbd> halten</td><td>Funkgerät</td></tr>
+          <tr><td><kbd>P</kbd></td><td>Gruppe</td></tr>
+        </table>
+        <h4 class="keys-sub">Im Fahrzeug</h4>
+        <table class="keys">
+          <tr><td><kbd>G</kbd></td><td>Zündung (im Polizeiwagen: Sirene)</td></tr>
+          <tr><td><kbd>E</kbd> / <kbd>Q</kbd></td><td>Gang hoch / runter</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Aussteigen</td></tr>
+        </table>
+        <p class="small">Alle Tasten lassen sich in den Einstellungen ändern.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Tipps</p>
+        <h2>Für den Anfang</h2>
+        <ul class="tips">
+          <li><strong>Zusammen starten.</strong> Bildet direkt mit <kbd>P</kbd> eine Gruppe – dann seht ihr euch auch auf Entfernung.</li>
+          <li><strong>Autos stehen am Strand.</strong> Am Spawn South-Beach parken alle Fahrzeugtypen nebeneinander, weitere stehen in den Orten.</li>
+          <li><strong>Kühler im Blick.</strong> Nach Treffern oder Unfällen verliert das Auto Wasser. Motorhaube auf, flicken, Wasserflasche drauf.</li>
+          <li><strong>Nicht frieren.</strong> Nasse Kleidung kühlt aus. Bei Regen und nachts warm anziehen.</li>
+          <li><strong>Funkgerät mitnehmen.</strong> In die Hand nehmen, mit <kbd>G</kbd> einschalten, das Mausrad wechselt den Kanal.</li>
+          <li><strong>Türen sichern.</strong> Beim Raiden fällt die Tür zuerst – baut dahinter eine zweite.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════ WORLD ══ -->
-  <section id="world" class="world section-pad" aria-labelledby="world-heading">
-    <div class="world-bg" id="worldBg" aria-hidden="true"></div>
-    <div class="world-overlay" aria-hidden="true"></div>
-    <div class="world-scanlines" aria-hidden="true"></div>
-
-    <div class="container world-layout">
-      <div class="world-text">
-        <p class="section-eyebrow reveal" data-t="world.eyebrow">Level Design</p>
-        <h2 class="world-heading reveal" id="world-heading" data-t="world.title">
-          Environment<br/><em>Design</em>
-        </h2>
-        <div class="world-divider reveal" aria-hidden="true">
-          <span class="wd-line"></span>
-          <span class="wd-diamond">◆</span>
-          <span class="wd-line"></span>
-        </div>
-        <div class="world-prose reveal" style="--d:0.1s">
-          <p data-t="world.prose.p1">Immersive, persistent map design.</p>
-          <p data-t="world.prose.p2">Dynamic loot density and extraction zones.</p>
-          <p data-t="world.prose.p3">Progress tied to regional knowledge.</p>
-          <p class="world-prose-accent" data-t="world.prose.accent">Trust is the rarest resource.</p>
-        </div>
-        <a href="#media" class="btn btn-outline reveal" style="--d:0.2s" id="worldExploreBtn" data-t="world.btn">Explore Environment</a>
+  <section class="section" id="faq">
+    <div class="wrap faq">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Häufige Fragen</h2>
       </div>
-
-      <div class="world-stats reveal" style="--d:0.15s">
-        <div class="wstat" id="wstat-km">
-          <div class="wstat-num" data-target="200">0</div>
-          <div class="wstat-unit">km²</div>
-          <div class="wstat-label" data-t="world.stat.km">Open World</div>
-        </div>
-        <div class="wstat-sep" aria-hidden="true"></div>
-        <div class="wstat" id="wstat-loc">
-          <div class="wstat-num" data-target="400">0</div>
-          <div class="wstat-unit">+</div>
-          <div class="wstat-label" data-t="world.stat.loc">Locations</div>
-        </div>
-        <div class="wstat-sep" aria-hidden="true"></div>
-        <div class="wstat" id="wstat-hrs">
-          <div class="wstat-num" data-target="80">0</div>
-          <div class="wstat-unit" data-t="world.stat.hrsUnit">hrs</div>
-          <div class="wstat-label" data-t="world.stat.hrs">Tactical Content</div>
-        </div>
+      <div class="faq-list">
+        <details>
+          <summary>Kostet das Spiel etwas?</summary>
+          <p>Nein. Der Playtest ist kostenlos.</p>
+        </details>
+        <details>
+          <summary>Brauche ich Steam?</summary>
+          <p>Zum Zusammenspielen per Lobby-Code ja – ein kostenloses Konto reicht. Das Spiel selbst gibt es nur hier, nicht im Steam-Shop.</p>
+        </details>
+        <details>
+          <summary>Wie viele können zusammen spielen?</summary>
+          <p>Der Playtest ist für kleine Gruppen gedacht und zu dritt getestet.</p>
+        </details>
+        <details>
+          <summary>Meine Freunde können nicht beitreten.</summary>
+          <p>Prüft, ob bei allen Steam läuft und alle dieselbe Version haben. Beim Code sind O/0 und I/1 egal. Hilft das nicht, schickt die Datei <code>Player.log</code> aus <code>%USERPROFILE%\AppData\LocalLow\DefaultCompany\Human  After All</code> im Discord.</p>
+        </details>
+        <details>
+          <summary>Wo melde ich Fehler?</summary>
+          <p>Am besten im <a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener">Discord</a> – kurz beschreiben, was passiert ist, gern mit Screenshot.</p>
+        </details>
+        <details>
+          <summary>Gibt es eine Mac- oder Konsolenversion?</summary>
+          <p>Nein, nur Windows.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════ MEDIA ══ -->
-  <section id="media" class="media section-pad" aria-labelledby="media-heading">
-    <div class="noise-texture" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="media.eyebrow">Gallery</p>
-        <h2 class="section-title reveal" id="media-heading" data-t="media.title">See The Wasteland</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-      </header>
+</main>
 
-      <div class="media-grid" id="mediaGrid">
-        <figure class="media-item media-item-lg reveal" style="--cd:0s" id="mitem-1" tabindex="0" role="button" aria-label="View screenshot" data-t-aria="media.itemAria">
-          <img src="images/screenshot_1.png" alt="Survival gameplay" loading="lazy"/>
-          <figcaption class="media-cap">
-            <span class="mc-tag" data-t="media.item1.tag">Gameplay</span>
-            <span class="mc-title" data-t="media.item1.title">The Last Safe House</span>
-          </figcaption>
-          <div class="media-zoom-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
-          </div>
-        </figure>
-        <figure class="media-item reveal" style="--cd:0.1s" id="mitem-2" tabindex="0" role="button" aria-label="View screenshot" data-t-aria="media.itemAria">
-          <img src="images/screenshot_2.png" alt="Exploration gameplay" loading="lazy"/>
-          <figcaption class="media-cap">
-            <span class="mc-tag" data-t="media.item2.tag">World</span>
-            <span class="mc-title" data-t="media.item2.title">Ash & Silence</span>
-          </figcaption>
-          <div class="media-zoom-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
-          </div>
-        </figure>
-        <figure class="media-item reveal" style="--cd:0.2s" id="mitem-3" tabindex="0" role="button" aria-label="View screenshot" data-t-aria="media.itemAria">
-          <img src="images/screenshot_3.png" alt="Supply drop event" loading="lazy"/>
-          <figcaption class="media-cap">
-            <span class="mc-tag" data-t="media.item3.tag">Exploration</span>
-            <span class="mc-title" data-t="media.item3.title">Shelter Zero</span>
-          </figcaption>
-          <div class="media-zoom-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
-          </div>
-        </figure>
-      </div>
-
-      <!-- This empty message shows when no images are loaded yet -->
-      <div class="media-empty" id="mediaEmpty" style="display:none;">
-        <p data-t="media.empty">World images coming soon.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Image Lightbox -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" data-t-aria="lb.aria" hidden>
-    <div class="lb-backdrop" id="lbBackdrop"></div>
-    <button class="lb-close" id="lbClose" aria-label="Close preview" data-t-aria="lb.close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image" data-t-aria="lb.prev">&#8249;</button>
-    <div class="lb-img-wrap">
-      <img id="lbImg" src="" alt="" />
-    </div>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Next image" data-t-aria="lb.next">&#8250;</button>
-    <div class="lb-caption" id="lbCaption"></div>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <img src="assets/images/logo-sm.png" alt="Human After All" class="footer-logo" />
+    <p>Ein Soloprojekt. In Entwicklung.</p>
+    <a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener">Discord</a>
   </div>
+</footer>
 
-  <!-- ══════════════════════════════════ DEVLOG ══ -->
-  <section id="news" class="news section-pad" aria-labelledby="news-heading">
-    <div class="noise-texture" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="news.eyebrow">Development Updates</p>
-        <h2 class="section-title reveal" id="news-heading" data-t="news.title">Devlogs</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-      </header>
+<div class="lightbox" id="lightbox" hidden><img alt="" /></div>
 
-      <div class="news-grid">
-        <article class="news-card reveal" style="--cd:0s" id="news-card-1">
-          <div class="news-tag-wrap"><span class="news-tag" data-t="news.card1.tag">Devlog #3</span></div>
-          <p class="news-date" data-t="news.card1.date">June 2026</p>
-          <h3 class="news-card-title" data-t="news.card1.title">Refining the Industrial Sector</h3>
-          <p class="news-excerpt" data-t="news.card1.excerpt">In this log, we detail the blockout and asset integration for the Industrial Sector, focusing on vertical gunplay and extraction points.</p>
-          <a href="#" class="news-more" data-t="news.card1.more">Read More <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </article>
-        <article class="news-card reveal" style="--cd:0.12s" id="news-card-2">
-          <div class="news-tag-wrap"><span class="news-tag news-tag-announce" data-t="news.card2.tag">Devlog #2</span></div>
-          <p class="news-date" data-t="news.card2.date">May 2026</p>
-          <h3 class="news-card-title" data-t="news.card2.title">Steam Storefront & Pre-Alpha Plans</h3>
-          <p class="news-excerpt" data-t="news.card2.excerpt">The Steam page is now online. We are preparing the server infrastructure for our first pre-alpha playtest scheduled for later this year.</p>
-          <a href="#" class="news-more" data-t="news.card2.more">Read More <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </article>
-        <article class="news-card reveal" style="--cd:0.24s" id="news-card-3">
-          <div class="news-tag-wrap"><span class="news-tag news-tag-comm" data-t="news.card3.tag">Devlog #1</span></div>
-          <p class="news-date" data-t="news.card3.date">May 2026</p>
-          <h3 class="news-card-title" data-t="news.card3.title">Closed Pre-Alpha: Initial Feedback</h3>
-          <p class="news-excerpt" data-t="news.card3.excerpt">A summary of the technical feedback from our first group of external playtesters. Focus areas include networking performance and movement mechanics.</p>
-          <a href="#" class="news-more" data-t="news.card3.more">Read More <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ ROADMAP ══ -->
-  <section id="roadmap" class="roadmap section-pad" aria-labelledby="roadmap-heading">
-    <div class="noise-texture" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="roadmap.eyebrow">Development Timeline</p>
-        <h2 class="section-title reveal" id="roadmap-heading" data-t="roadmap.title">Official Roadmap</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-        <p class="roadmap-subtitle reveal" data-t="roadmap.subtitle">Subject to change. Follow our Discord for real-time updates.</p>
-      </header>
-
-      <div class="roadmap-timeline">
-
-        <!-- Phase 1 -->
-        <div class="rm-phase reveal done" style="--cd:0s" id="rm-phase-1">
-          <div class="rm-phase-connector" aria-hidden="true">
-            <div class="rm-dot"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
-            <div class="rm-line"></div>
-          </div>
-          <div class="rm-card">
-            <div class="rm-card-header">
-              <span class="rm-status rm-status-done" data-t="roadmap.status.done">COMPLETED</span>
-              <span class="rm-date" data-t="roadmap.phase1.date">2025 — Early 2026</span>
-            </div>
-            <h3 class="rm-phase-title" data-t="roadmap.phase1.title">Phase I — Foundation</h3>
-            <p class="rm-phase-desc" data-t="roadmap.phase1.desc">Core engine setup, base mechanics prototype, first playable build. Internal closed testing with founding team members.</p>
-            <ul class="rm-checklist">
-              <li class="rm-check done" data-t="roadmap.phase1.c1">Core movement & physics system</li>
-              <li class="rm-check done" data-t="roadmap.phase1.c2">Inventory & loot framework</li>
-              <li class="rm-check done" data-t="roadmap.phase1.c3">Ballistics & weapon system</li>
-              <li class="rm-check done" data-t="roadmap.phase1.c4">Internal first playable build</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Phase 2 -->
-        <div class="rm-phase reveal active" style="--cd:0.1s" id="rm-phase-2">
-          <div class="rm-phase-connector" aria-hidden="true">
-            <div class="rm-dot rm-dot-active"><div class="rm-dot-pulse"></div></div>
-            <div class="rm-line"></div>
-          </div>
-          <div class="rm-card rm-card-active">
-            <div class="rm-card-header">
-              <span class="rm-status rm-status-active" data-t="roadmap.status.active">IN PROGRESS</span>
-              <span class="rm-date" data-t="roadmap.phase2.date">Mid 2026</span>
-            </div>
-            <h3 class="rm-phase-title" data-t="roadmap.phase2.title">Phase II — Pre-Alpha</h3>
-            <p class="rm-phase-desc" data-t="roadmap.phase2.desc">External closed playtests, world blockout completion, network stress testing. Steam page live with Wishlist.</p>
-            <ul class="rm-checklist">
-              <li class="rm-check done" data-t="roadmap.phase2.c1">Steam Wishlist page live</li>
-              <li class="rm-check done" data-t="roadmap.phase2.c2">Closed Pre-Alpha playtest #1</li>
-              <li class="rm-check wip" data-t="roadmap.phase2.c3">Industrial Sector level design</li>
-              <li class="rm-check" data-t="roadmap.phase2.c4">Server infrastructure scaling</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Phase 3 -->
-        <div class="rm-phase reveal" style="--cd:0.2s" id="rm-phase-3">
-          <div class="rm-phase-connector" aria-hidden="true">
-            <div class="rm-dot rm-dot-future"></div>
-            <div class="rm-line"></div>
-          </div>
-          <div class="rm-card">
-            <div class="rm-card-header">
-              <span class="rm-status rm-status-upcoming" data-t="roadmap.status.upcoming">UPCOMING</span>
-              <span class="rm-date" data-t="roadmap.phase3.date">Late 2026</span>
-            </div>
-            <h3 class="rm-phase-title" data-t="roadmap.phase3.title">Phase III — Alpha</h3>
-            <p class="rm-phase-desc" data-t="roadmap.phase3.desc">Expanded map regions, full faction system, first public stress test. Community milestone at 100K Wishlist.</p>
-            <ul class="rm-checklist">
-              <li class="rm-check" data-t="roadmap.phase3.c1">Open Alpha test (community)</li>
-              <li class="rm-check" data-t="roadmap.phase3.c2">Full faction & reputation system</li>
-              <li class="rm-check" data-t="roadmap.phase3.c3">Map expansion — Zone 2 & 3</li>
-              <li class="rm-check" data-t="roadmap.phase3.c4">Anti-cheat integration</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Phase 4 -->
-        <div class="rm-phase reveal" style="--cd:0.3s" id="rm-phase-4">
-          <div class="rm-phase-connector" aria-hidden="true">
-            <div class="rm-dot rm-dot-future"></div>
-            <div class="rm-line rm-line-last"></div>
-          </div>
-          <div class="rm-card">
-            <div class="rm-card-header">
-              <span class="rm-status rm-status-upcoming" data-t="roadmap.status.upcoming">UPCOMING</span>
-              <span class="rm-date" data-t="roadmap.phase4.date">2027</span>
-            </div>
-            <h3 class="rm-phase-title" data-t="roadmap.phase4.title">Phase IV — Early Access</h3>
-            <p class="rm-phase-desc" data-t="roadmap.phase4.desc">Steam Early Access launch. Full multiplayer infrastructure, modding API beta, and post-launch support roadmap.</p>
-            <ul class="rm-checklist">
-              <li class="rm-check" data-t="roadmap.phase4.c1">Steam Early Access launch</li>
-              <li class="rm-check" data-t="roadmap.phase4.c2">PS5 & Xbox Series X|S release</li>
-              <li class="rm-check" data-t="roadmap.phase4.c3">Modding API (beta)</li>
-              <li class="rm-check" data-t="roadmap.phase4.c4">Season 1 content update</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ PLAYTEST / DOWNLOAD ══ -->
-  <section id="playtest" class="playtest section-pad" aria-labelledby="playtest-heading">
-    <div class="playtest-bg" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="pt.eyebrow">Closed Pre-Alpha</p>
-        <h2 class="section-title reveal" id="playtest-heading" data-t="pt.title">Playtest Download</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-        <p class="roadmap-subtitle reveal" data-t="pt.subtitle">Early test build for friends and testers. Expect bugs — report them on Discord.</p>
-      </header>
-
-      <div class="pt-layout">
-        <div class="pt-card reveal" style="--d:0s">
-          <div class="pt-meta">
-            <span class="pt-badge" id="ptVersion">v0.1.0</span>
-            <span class="pt-meta-item">Windows 10/11 · 64-bit</span>
-            <span class="pt-meta-item" id="ptSize">—</span>
-          </div>
-          <a href="#" class="btn btn-primary pt-download" id="ptDownloadBtn" target="_blank" rel="noopener" data-t="pt.download">Download game (1 file)</a>
-          <p class="pt-note" id="ptNote" data-t="pt.note.soon">The download link will be published here shortly.</p>
-          <div class="pt-parts" id="ptParts" hidden>
-            <span class="pt-parts-label" data-t="pt.parts">Or the single parts (for Installieren.bat):</span>
-            <ul class="pt-parts-list" id="ptPartsList"></ul>
-          </div>
-          <ul class="pt-req">
-            <li><strong data-t="pt.req.gpu">Graphics</strong><span>GTX 1660 / RX 5600 XT · 6 GB VRAM</span></li>
-            <li><strong data-t="pt.req.ram">Memory</strong><span>16 GB RAM</span></li>
-            <li><strong data-t="pt.req.disk">Storage</strong><span>~5 GB (SSD), 10 GB free to install</span></li>
-          </ul>
-        </div>
-
-        <div class="pt-steps reveal" style="--d:0.15s">
-          <h3 class="studio-values-heading" data-t="pt.howto">Play with friends</h3>
-          <ol class="pt-step-list">
-            <li><span class="pt-num">1</span><div><strong data-t="pt.s1.t">Download &amp; install</strong><p data-t="pt.s1.d">Click the big button, then double-click "HumanAfterAll_Setup.bat" (your browser may ask whether to keep the file: "Keep"; Windows may ask: "More info" > "Run anyway"). It downloads the game, unpacks it into the folder "Human After All" next to the setup file and puts a shortcut on your desktop. About 10 GB free space needed while installing.</p></div></li>
-            <li><span class="pt-num">2</span><div><strong data-t="pt.s2.t">Start Steam</strong><p data-t="pt.s2.d">Steam must be running and signed in on every PC (a free account is enough). Playing together runs through Steam — no router settings, no IP addresses. Then start HumanAfterAll.exe.</p></div></li>
-            <li><span class="pt-num">3</span><div><strong data-t="pt.s3.t">Host a world &amp; share the code</strong><p data-t="pt.s3.d">The host clicks PLAY, picks a world and presses "Mit Freunden". The lobby code (e.g. K7QM-3XA) appears in the chat and in the pause menu (Esc) and is already copied to the clipboard — just send it to your friends.</p></div></li>
-            <li><span class="pt-num">4</span><div><strong data-t="pt.s4.t">Join with the code &amp; form a group</strong><p data-t="pt.s4.d">Friends click PLAY, type the code into the "Lobby-Code" field at the bottom left and press "Beitreten". In game press P to open the group window: invite each other and you will see names, distance and health bars. Hold Caps Lock to talk, hold V for the walkie-talkie.</p></div></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ STUDIO ══ -->
-  <section id="studio" class="studio section-pad" aria-labelledby="studio-heading">
-    <div class="studio-bg" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="studio.eyebrow">The Developers</p>
-        <h2 class="section-title reveal" id="studio-heading" data-t="studio.title">About the Studio</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-      </header>
-
-      <div class="studio-layout">
-        <div class="studio-intro reveal" style="--d:0s">
-          <div class="studio-badge" data-t="studio.badge">INDEPENDENT STUDIO</div>
-          <h3 class="studio-name" data-t="studio.name">Human After All Studio</h3>
-          <p class="studio-tagline" data-t="studio.tagline">A small, passionate team of veterans building the tactical survival game we always wanted to play.</p>
-          <div class="studio-divider" aria-hidden="true"></div>
-          <p class="studio-about" data-t="studio.about">Founded in 2024, Human After All Studio is an independent game development team headquartered in Europe. Our team brings experience from across the industry — from AAA FPS to open-world survival games — unified by a single goal: creating the definitive tactical survival sandbox.</p>
-          <p class="studio-about" data-t="studio.about2">We believe in radical transparency. Our development blog, Discord, and devlogs reflect our commitment to building this game alongside our community — not just for them.</p>
-          <div class="studio-facts">
-            <div class="studio-fact">
-              <span class="sf-num">2024</span>
-              <span class="sf-label" data-t="studio.fact.founded">Founded</span>
-            </div>
-            <div class="studio-fact-sep" aria-hidden="true"></div>
-            <div class="studio-fact">
-              <span class="sf-num">EU</span>
-              <span class="sf-label" data-t="studio.fact.based">Based</span>
-            </div>
-            <div class="studio-fact-sep" aria-hidden="true"></div>
-            <div class="studio-fact">
-              <span class="sf-num">Indie</span>
-              <span class="sf-label" data-t="studio.fact.type">Studio Type</span>
-            </div>
-          </div>
-          <a href="#" class="btn btn-outline" id="pressKitBtn" data-t="studio.presskit">Download Press Kit</a>
-        </div>
-
-        <div class="studio-values reveal" style="--d:0.15s">
-          <h4 class="studio-values-heading" data-t="studio.values.heading">Our Principles</h4>
-          <div class="studio-value-card" id="sv-transparency">
-            <div class="sv-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <div>
-              <h5 class="sv-title" data-t="studio.values.v1.title">Radical Transparency</h5>
-              <p class="sv-desc" data-t="studio.values.v1.desc">We share our development process openly — the wins, the failures, and the pivots. No smoke and mirrors.</p>
-            </div>
-          </div>
-          <div class="studio-value-card" id="sv-community">
-            <div class="sv-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div>
-              <h5 class="sv-title" data-t="studio.values.v2.title">Community-First</h5>
-              <p class="sv-desc" data-t="studio.values.v2.desc">Our players shape the game. Feedback from playtests directly drives feature priority and design decisions.</p>
-            </div>
-          </div>
-          <div class="studio-value-card" id="sv-quality">
-            <div class="sv-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div>
-              <h5 class="sv-title" data-t="studio.values.v3.title">No Compromise Quality</h5>
-              <p class="sv-desc" data-t="studio.values.v3.desc">We take the time to get it right. No crunch, no rushed releases — we ship when it's ready.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ FAQ ══ -->
-  <section id="faq" class="faq section-pad" aria-labelledby="faq-heading">
-    <div class="noise-texture" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="faq.eyebrow">Got Questions?</p>
-        <h2 class="section-title reveal" id="faq-heading" data-t="faq.title">Frequently Asked</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-      </header>
-
-      <div class="faq-list" id="faqList" role="list">
-
-        <div class="faq-item reveal" style="--cd:0s" id="faq-1" role="listitem">
-          <button class="faq-question" aria-expanded="false" aria-controls="faq-1-body" id="faq-1-btn">
-            <span data-t="faq.q1">What kind of game is Human After All?</span>
-            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="faq-body" id="faq-1-body" role="region" aria-labelledby="faq-1-btn" hidden>
-            <div class="faq-body-inner">
-              <p data-t="faq.a1">Human After All is a tactical, open-world sandbox survival game with full-loot extraction mechanics. Think hardcore survival meets tactical shooter — with a persistent, shared world. We draw inspiration from titles like DayZ, Escape from Tarkov, and STALKER, but aim to build something distinctly our own.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item reveal" style="--cd:0.05s" id="faq-2" role="listitem">
-          <button class="faq-question" aria-expanded="false" aria-controls="faq-2-body" id="faq-2-btn">
-            <span data-t="faq.q2">What platforms will the game be available on?</span>
-            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="faq-body" id="faq-2-body" role="region" aria-labelledby="faq-2-btn" hidden>
-            <div class="faq-body-inner">
-              <p data-t="faq.a2">PC (Steam) is our primary and first platform. PlayStation 5 and Xbox Series X|S versions are planned and currently in parallel development. Platform releases may be staggered — PC will ship first via Steam Early Access.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item reveal" style="--cd:0.1s" id="faq-3" role="listitem">
-          <button class="faq-question" aria-expanded="false" aria-controls="faq-3-body" id="faq-3-btn">
-            <span data-t="faq.q3">When will the game be released? What is the price?</span>
-            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="faq-body" id="faq-3-body" role="region" aria-labelledby="faq-3-btn" hidden>
-            <div class="faq-body-inner">
-              <p data-t="faq.a3">Steam Early Access is targeted for 2027. We do not announce a price until we are closer to that milestone. The game will not have pay-to-win mechanics — all gameplay content will be earnable in-game. Cosmetics may be sold separately.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item reveal" style="--cd:0.15s" id="faq-4" role="listitem">
-          <button class="faq-question" aria-expanded="false" aria-controls="faq-4-body" id="faq-4-btn">
-            <span data-t="faq.q4">How can I join the Pre-Alpha or Alpha tests?</span>
-            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="faq-body" id="faq-4-body" role="region" aria-labelledby="faq-4-btn" hidden>
-            <div class="faq-body-inner">
-              <p data-t="faq.a4">Playtester slots are distributed through our Discord server. Join the server, verify your account, and keep an eye on the #playtest-announcements channel. Priority is given to active community members. Add the game to your Steam Wishlist for additional early-access priority.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item reveal" style="--cd:0.2s" id="faq-5" role="listitem">
-          <button class="faq-question" aria-expanded="false" aria-controls="faq-5-body" id="faq-5-btn">
-            <span data-t="faq.q5">Will the game be online-only or can I play solo?</span>
-            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="faq-body" id="faq-5-body" role="region" aria-labelledby="faq-5-btn" hidden>
-            <div class="faq-body-inner">
-              <p data-t="faq.a5">The core experience is a shared, persistent online world. However, we are evaluating an offline/solo mode with AI-controlled adversaries for players in restricted network environments. No final decision has been made — this is actively discussed in our community.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item reveal" style="--cd:0.25s" id="faq-6" role="listitem">
-          <button class="faq-question" aria-expanded="false" aria-controls="faq-6-body" id="faq-6-btn">
-            <span data-t="faq.q6">How do I contact the team or submit press inquiries?</span>
-            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-          <div class="faq-body" id="faq-6-body" role="region" aria-labelledby="faq-6-btn" hidden>
-            <div class="faq-body-inner">
-              <p data-t="faq.a6">For press and media inquiries, reach us at <strong>press@humanafterall.gg</strong>. For general questions, the fastest response is through our Discord server. Business inquiries: <strong>contact@humanafterall.gg</strong></p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ COMMUNITY ══ -->
-  <section id="community" class="community section-pad" aria-labelledby="community-heading">
-    <div class="community-bg" aria-hidden="true"></div>
-    <div class="community-radial" aria-hidden="true"></div>
-    <div class="container">
-      <div class="community-card reveal">
-        <div class="comm-card-glow" aria-hidden="true"></div>
-        <div class="comm-deco-rings" aria-hidden="true">
-          <div class="deco-ring r1"></div>
-          <div class="deco-ring r2"></div>
-          <div class="deco-ring r3"></div>
-        </div>
-
-        <div class="comm-discord-icon" aria-hidden="true">
-          <svg width="52" height="40" viewBox="0 0 71 55" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <path d="M60.1 4.9A58.6 58.6 0 0 0 45.7.4a.2.2 0 0 0-.2.1 40.8 40.8 0 0 0-1.8 3.7 54.1 54.1 0 0 0-16.2 0A37.6 37.6 0 0 0 25.6.5a.2.2 0 0 0-.2-.1A58.4 58.4 0 0 0 11 4.9a.2.2 0 0 0-.1.1C1.6 18.7-1 32.2.3 45.5a.2.2 0 0 0 .1.2 58.9 58.9 0 0 0 17.7 8.9.2.2 0 0 0 .2-.1 42 42 0 0 0 3.6-5.9.2.2 0 0 0-.1-.3 38.7 38.7 0 0 1-5.5-2.6.2.2 0 0 1 0-.4l1.1-.9a.2.2 0 0 1 .2 0c11.5 5.3 24 5.3 35.4 0a.2.2 0 0 1 .2 0l1.1.9a.2.2 0 0 1 0 .4 36.3 36.3 0 0 1-5.5 2.6.2.2 0 0 0-.1.3 47.1 47.1 0 0 0 3.6 5.9.2.2 0 0 0 .2.1 58.7 58.7 0 0 0 17.8-8.9.2.2 0 0 0 .1-.2C72.2 30.3 68.6 16.9 60.2 5a.2.2 0 0 0-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2zm23.7 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2z"/>
-          </svg>
-        </div>
-
-        <p class="section-eyebrow" data-t="comm.eyebrow">Development Hub</p>
-        <h2 class="comm-title" id="community-heading" data-t="comm.title">Join the Community</h2>
-        <p class="comm-desc" data-t="comm.desc">40,000+ players already active. Join our Discord to discuss weapon builds, coordinate with other playtesters, and get direct updates from the dev team.</p>
-
-        <div class="comm-stats">
-          <div class="cstat"><span class="cstat-num">40K+</span><span class="cstat-label" data-t="comm.stat.members">Members</span></div>
-          <div class="cstat-sep" aria-hidden="true"></div>
-          <div class="cstat"><span class="cstat-num" data-t="comm.stat.activeVal">ACTIVE</span><span class="cstat-label" data-t="comm.stat.logs">Dev Logs</span></div>
-          <div class="cstat-sep" aria-hidden="true"></div>
-          <div class="cstat"><span class="cstat-num" data-t="comm.stat.freeVal">FREE</span><span class="cstat-label" data-t="comm.stat.free">To Join</span></div>
-        </div>
-
-        <div class="comm-actions">
-          <a href="https://discord.gg/Yp3UGKtpbr" class="btn btn-discord" id="discordBtn" target="_blank" rel="noopener" data-t="comm.btn.discord">
-            <span class="btn-bg-glow discord-glow"></span>
-            <svg width="20" height="16" viewBox="0 0 71 55" fill="currentColor" aria-hidden="true"><path d="M60.1 4.9A58.6 58.6 0 0 0 45.7.4a.2.2 0 0 0-.2.1 40.8 40.8 0 0 0-1.8 3.7 54.1 54.1 0 0 0-16.2 0A37.6 37.6 0 0 0 25.6.5a.2.2 0 0 0-.2-.1A58.4 58.4 0 0 0 11 4.9a.2.2 0 0 0-.1.1C1.6 18.7-1 32.2.3 45.5a.2.2 0 0 0 .1.2 58.9 58.9 0 0 0 17.7 8.9.2.2 0 0 0 .2-.1 42 42 0 0 0 3.6-5.9.2.2 0 0 0-.1-.3 38.7 38.7 0 0 1-5.5-2.6.2.2 0 0 1 0-.4l1.1-.9a.2.2 0 0 1 .2 0c11.5 5.3 24 5.3 35.4 0a.2.2 0 0 1 .2 0l1.1.9a.2.2 0 0 1 0 .4 36.3 36.3 0 0 1-5.5 2.6.2.2 0 0 0-.1.3 47.1 47.1 0 0 0 3.6 5.9.2.2 0 0 0 .2.1 58.7 58.7 0 0 0 17.8-8.9.2.2 0 0 0 .1-.2C72.2 30.3 68.6 16.9 60.2 5a.2.2 0 0 0-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2zm23.7 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.6 0 6.5 3.3 6.4 7.2 0 4-2.8 7.2-6.4 7.2z"/></svg>
-            Join Discord
-          </a>
-          <a href="https://www.youtube.com/@HumanAfterAllOfficial" class="btn btn-youtube" id="youtubeBtn" target="_blank" rel="noopener" data-t="comm.btn.youtube">
-            <span class="btn-bg-glow youtube-glow"></span>
-            <svg width="22" height="16" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true"><path d="M23.495 2.204a3.009 3.009 0 0 0-2.118-2.133C19.538 0 12 0 12 0S4.464 0 2.623.071C1.8.097.974.328.505 2.204 0 3.996 0 7.743 0 7.743s0 3.747.505 5.54c.278.988 1.102 1.735 2.118 2.012C4.464 15.487 12 15.487 12 15.487s7.538 0 9.377-.192c1.016-.278 1.84-1.024 2.118-2.012.505-1.793.505-5.54.505-5.54s0-3.747-.505-5.539zM9.545 11.03V4.456l6.272 3.287-6.272 3.287z"/></svg>
-            Watch on YouTube
-          </a>
-          <a href="#" class="btn btn-outline" id="wishlistCommBtn" data-t="comm.btn.wishlist">Wishlist on Steam</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ GLOBAL CHAT ══ -->
-  <section id="chat" class="chat-section section-pad" aria-labelledby="chat-heading">
-    <div class="noise-texture" aria-hidden="true"></div>
-    <div class="container">
-      <header class="section-header">
-        <p class="section-eyebrow reveal" data-t="chat.eyebrow">Live Communication</p>
-        <h2 class="section-title reveal" id="chat-heading" data-t="chat.title">Survivor Chat</h2>
-        <div class="section-rule reveal" aria-hidden="true"><span></span></div>
-        <p class="chat-subtitle reveal" data-t="chat.subtitle">Global chat — visible to everyone. Keep it civil, Survivor.</p>
-      </header>
-
-      <div class="chat-widget reveal" id="chatWidget">
-
-        <!-- Status bar -->
-        <div class="chat-status-bar" id="chatStatusBar">
-          <span class="chat-status-dot" id="chatStatusDot"></span>
-          <span class="chat-status-text" id="chatStatusText" data-t="chat.connecting">Establishing connection…</span>
-          <span class="chat-online-count" id="chatOnlineCount"></span>
-        </div>
-
-        <!-- Messages -->
-        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages">
-          <div class="chat-empty" id="chatEmpty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <p data-t="chat.empty">No messages yet. Be the first to transmit.</p>
-          </div>
-        </div>
-
-        <!-- Input -->
-        <div class="chat-input-wrap" id="chatInputWrap">
-          <div class="chat-name-row">
-            <input
-              type="text"
-              class="chat-name-input"
-              id="chatName"
-              maxlength="24"
-              placeholder="Your callsign…"
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Your display name"
-              data-t-placeholder="chat.namePlaceholder"
-            />
-            <span class="chat-name-badge" id="chatNameBadge" aria-hidden="true">SURVIVOR</span>
-          </div>
-          <div class="chat-msg-row">
-            <input
-              type="text"
-              class="chat-msg-input"
-              id="chatMsgInput"
-              maxlength="280"
-              placeholder="Send a transmission…"
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Message"
-              data-t-placeholder="chat.msgPlaceholder"
-            />
-            <button class="chat-send-btn" id="chatSendBtn" aria-label="Send message" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            </button>
-          </div>
-          <p class="chat-rules" data-t="chat.rules">Be respectful · No spam · No spoilers · English or German</p>
-        </div>
-
-        <!-- Supabase not configured overlay -->
-        <div class="chat-setup-overlay" id="chatSetupOverlay">
-          <div class="chat-setup-inner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <h3 data-t="chat.setup.title">Supabase Setup Required</h3>
-            <p data-t="chat.setup.desc">Add your Supabase URL &amp; key to <strong>chat.js</strong> to activate the live chat.</p>
-            <a href="https://supabase.com" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:1rem;" data-t="chat.setup.btn">Open Supabase Console</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════ FOOTER ══ -->
-  <footer class="footer" role="contentinfo">
-    <div class="footer-rule" aria-hidden="true"></div>
-    <div class="container footer-layout">
-      <div class="footer-brand">
-        <a href="#home" class="footer-logo-link" aria-label="Human After All — back to top" data-t-aria="footer.logoAria">
-          <img src="assets/images/logo.png" alt="Human After All" class="footer-logo-img" />
-        </a>
-        <p class="footer-slogan" data-t="footer.slogan">Human After All<br/>Official Development Blog</p>
-        <div class="footer-social-row" aria-label="Social links">
-          <a href="#" class="social-btn" aria-label="Twitter / X" id="socialX" data-t-aria="footer.social.x">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://discord.gg/Yp3UGKtpbr" class="social-btn" aria-label="Discord" id="socialDiscord" target="_blank" rel="noopener" data-t-aria="footer.social.discord">
-            <svg width="15" height="12" viewBox="0 0 18 14" fill="currentColor"><path d="M15.254 1.167A14.775 14.775 0 0 0 11.543 0c-.173.316-.374.74-.512 1.077a13.64 13.64 0 0 0-4.062 0A10.97 10.97 0 0 0 6.457 0 14.788 14.788 0 0 0 2.742 1.17C.395 4.713-.242 8.166.076 11.57A14.918 14.918 0 0 0 4.622 14c.37-.505.7-1.04.983-1.603a9.64 9.64 0 0 1-1.548-.755c.13-.096.257-.196.38-.3 2.99 1.397 6.232 1.397 9.187 0 .124.104.25.204.38.3-.492.3-1.013.553-1.549.756.284.562.613 1.098.983 1.602a14.893 14.893 0 0 0 4.548-2.432c.373-3.948-.636-7.369-2.732-10.4ZM6.012 9.48c-.878 0-1.596-.816-1.596-1.814 0-.998.703-1.815 1.596-1.815.893 0 1.609.817 1.596 1.815 0 .998-.703 1.814-1.596 1.814Zm5.976 0c-.877 0-1.595-.816-1.595-1.814 0-.998.703-1.815 1.595-1.815.893 0 1.61.817 1.596 1.815 0 .998-.703 1.814-1.596 1.814Z"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@HumanAfterAllOfficial" class="social-btn" aria-label="YouTube" id="socialYT" target="_blank" rel="noopener" data-t-aria="footer.social.youtube">
-            <svg width="17" height="12" viewBox="0 0 24 17" fill="currentColor"><path d="M23.495 2.204a3.009 3.009 0 0 0-2.118-2.133C19.538 0 12 0 12 0S4.464 0 2.623.071C1.8.097.974.328.505 2.204 0 3.996 0 7.743 0 7.743s0 3.747.505 5.54c.278.988 1.102 1.735 2.118 2.012C4.464 15.487 12 15.487 12 15.487s7.538 0 9.377-.192c1.016-.278 1.84-1.024 2.118-2.012.505-1.793.505-5.54.505-5.54s0-3.747-.505-5.539zM9.545 11.03V4.456l6.272 3.287-6.272 3.287z"/></svg>
-          </a>
-          <a href="#" class="social-btn" aria-label="Instagram" id="socialIG" data-t-aria="footer.social.instagram">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0 3.259-.014 3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-        </div>
-        <div class="footer-rating">
-          <span class="rating-badge" data-t="footer.rating.badge">MATURE 17+</span>
-          <span class="rating-detail" data-t="footer.rating.detail">Blood · Violence · Strong Language</span>
-        </div>
-      </div>
-
-      <nav class="footer-nav" aria-label="Footer links">
-        <div class="fn-col">
-          <h4 class="fn-heading" data-t="footer.nav.game">Game</h4>
-          <ul role="list">
-            <li><a href="#features" data-t="nav.mechanics">Mechanics</a></li>
-            <li><a href="#world" data-t="nav.world">World</a></li>
-            <li><a href="#media" data-t="nav.media">Media</a></li>
-            <li><a href="#roadmap" data-t="nav.roadmap">Roadmap</a></li>
-            <li><a href="#news" data-t="nav.news">Devlog</a></li>
-            <li><a href="#faq" data-t="nav.faq">FAQ</a></li>
-            <li><a href="#studio" data-t="nav.studio">About Studio</a></li>
-          </ul>
-        </div>
-        <div class="fn-col">
-          <h4 class="fn-heading" data-t="footer.nav.connect">Connect</h4>
-          <ul role="list">
-            <li><a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener" data-t="nav.discord">Discord</a></li>
-            <li><a href="#" data-t-aria="footer.social.x">Twitter / X</a></li>
-            <li><a href="https://www.youtube.com/@HumanAfterAllOfficial" target="_blank" rel="noopener" data-t-aria="footer.social.youtube">YouTube</a></li>
-            <li><a href="#" data-t-aria="footer.social.instagram">Instagram</a></li>
-          </ul>
-        </div>
-        <div class="fn-col">
-          <h4 class="fn-heading" data-t="footer.nav.legal">Legal</h4>
-          <ul role="list">
-            <li><a href="#" data-t="footer.link.privacy">Privacy Policy</a></li>
-            <li><a href="#" data-t="footer.link.terms">Terms of Service</a></li>
-            <li><a href="#" id="cookieSettingsBtn" data-t="footer.link.cookies">Cookie Settings</a></li>
-            <li><a href="#" data-t="footer.link.press">Press Kit</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p class="footer-copy" data-t="footer.copy">© 2026 Human After All Studio. All rights reserved. All trademarks are property of their respective owners.</p>
-        <p class="footer-made" data-t="footer.made">Made with passion for survivors.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Trailer Modal -->
-  <div id="trailerModal" class="trailer-modal" hidden role="dialog" aria-modal="true" aria-label="Game trailer" data-t-aria="trailer.aria">
-    <div class="tm-backdrop" id="tmBackdrop"></div>
-    <div class="tm-inner">
-      <button class="tm-close" id="tmClose" aria-label="Close trailer" data-t-aria="trailer.close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="tm-placeholder">
-        <div class="tm-play">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="36" height="36"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <p class="tm-text" data-t="trailer.soon">TRAILER COMING SOON</p>
-        <p class="tm-subtext" data-t="trailer.follow">Follow us on social media for the latest updates</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cookie Consent & Language Selection Modal -->
-  <div id="consentModal" class="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" hidden>
-    <div class="cm-backdrop" id="cmBackdrop"></div>
-    <div class="cm-inner">
-      <button class="cm-close" id="cmClose" aria-label="Close settings" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="cm-terminal-header">
-        <span class="cm-glitch-text" id="consentTitle" data-t="consent.title">SYSTEM DATA SECURITY DECREE</span>
-        <span class="cm-terminal-line"></span>
-      </div>
-      
-      <div class="cm-body">
-        <p class="cm-desc" data-t="consent.desc">
-          This terminal requires authorization to initialize tracking protocols and localized interface modules. Select your regional data transmission parameters.
-        </p>
-
-        <!-- Language Selector -->
-        <div class="cm-lang-select-box">
-          <h4 class="cm-subheading" data-t="consent.langHeading">INTERFACE LANGUAGE</h4>
-          <div class="cm-lang-buttons">
-            <button type="button" class="btn btn-lang" id="btnLangEN" aria-label="Set language to English">EN</button>
-            <button type="button" class="btn btn-lang" id="btnLangDE" aria-label="Set language to German">DE</button>
-          </div>
-        </div>
-
-        <!-- Custom Cookie Options -->
-        <div class="cm-cookie-options">
-          <h4 class="cm-subheading" data-t="consent.cookieHeading">DATA TRANSMISSION PREFERENCES</h4>
-          
-          <div class="cm-option-card">
-            <label class="cm-checkbox-label">
-              <input type="checkbox" id="cookieEssential" checked disabled />
-              <span class="cm-checkbox-custom"></span>
-              <span class="cm-option-title" data-t="consent.optEssentialTitle">CORE TELEMETRY (ESSENTIAL)</span>
-            </label>
-            <p class="cm-option-desc" data-t="consent.optEssentialDesc">Required for core system functions, local data persistence, and security overrides.</p>
-          </div>
-
-          <div class="cm-option-card">
-            <label class="cm-checkbox-label">
-              <input type="checkbox" id="cookieAnalytics" checked />
-              <span class="cm-checkbox-custom"></span>
-              <span class="cm-option-title" data-t="consent.optAnalyticsTitle">GRID SENSORS (ANALYTICS)</span>
-            </label>
-            <p class="cm-option-desc" data-t="consent.optAnalyticsDesc">Enables environmental scan analytics to track survivor navigation patterns and improve interface latency.</p>
-          </div>
-
-          <div class="cm-option-card">
-            <label class="cm-checkbox-label">
-              <input type="checkbox" id="cookieMarketing" checked />
-              <span class="cm-checkbox-custom"></span>
-              <span class="cm-option-title" data-t="consent.optHUDTitle">HUD PREFERENCES (TARGETING)</span>
-            </label>
-            <p class="cm-option-desc" data-t="consent.optHUDDesc">Configures targeting systems and tailored promotional transmissions from development command.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="cm-actions">
-        <button type="button" class="btn btn-primary" id="btnAcceptAll" data-t="consent.btnAcceptAll">AUTHORIZE ALL SYSTEMS</button>
-        <button type="button" class="btn btn-ghost" id="btnAcceptSelected" data-t="consent.btnSave">CONFIRM SELECTION</button>
-        <button type="button" class="btn btn-outline" id="btnDeclineAll" data-t="consent.btnDecline">MINIMAL OVERRIDE ONLY</button>
-      </div>
-
-      <div class="cm-footer-links">
-        <a href="#" class="cm-policy-link" data-t="consent.policyLink">Read our Data Privacy Directive</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="translations.js"></script>
-  <script src="main.js"></script>
-  <script src="download.js"></script>
-
-  <!-- Firebase SDK (Realtime Database) -->
-  <script type="module" src="chat.js"></script>
-
+<script src="download.js"></script>
+<script>
+  (function () {
+    var nav = document.getElementById('nav'), t = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+    t.addEventListener('click', function () { var o = nav.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+    links.addEventListener('click', function () { nav.classList.remove('open'); t.setAttribute('aria-expanded', false); });
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var lb = document.getElementById('lightbox'), img = lb.querySelector('img');
+    document.getElementById('gallery').addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      img.src = a.href; img.alt = a.querySelector('img').alt; lb.hidden = false;
+    });
+    lb.addEventListener('click', function () { lb.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
+  })();
+</script>
 </body>
 </html>
