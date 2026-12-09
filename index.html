@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Human After All – Survival-Spiel · Playtest</title>
-  <meta name="description" content="Human After All ist ein Survival-Spiel in offener Welt – allein entwickelt. Kostenloser Playtest für Windows, zusammen spielbar mit Freunden." />
+  <meta name="description" content="Human After All ist ein Survival-Spiel von einer einzelnen Person: Basen bauen, raiden, Fahrzeuge, Airdrops. Kostenloser Playtest für Windows, zusammen spielbar mit Freunden." />
   <meta property="og:title" content="Human After All – Playtest" />
-  <meta property="og:description" content="Survival in offener Welt. Fahrzeuge, Basisbau, Koop über Steam. Kostenloser Playtest für Windows." />
-  <meta property="og:image" content="assets/shots/town.jpg" />
+  <meta property="og:description" content="Basen bauen, raiden, Fahrzeuge, Airdrops. Ein Spiel von einer Person, kostenloser Playtest für Windows." />
+  <meta property="og:image" content="assets/shots/night-house.jpg" />
   <link rel="icon" href="assets/images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,12 +18,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="nav-logo" aria-label="Human After All – nach oben"><img src="assets/images/logo-sm.png" alt="Human After All" /></a>
+    <a href="index.html" class="nav-logo" aria-label="Human After All – Startseite"><img src="assets/images/logo-sm.png" alt="Human After All" /></a>
     <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
       <a href="#spiel">Das Spiel</a>
-      <a href="#features">Features</a>
+      <a href="basisbau.html">Basisbau</a>
+      <a href="raiden.html">Raiden</a>
+      <a href="loot.html">Loot &amp; Airdrops</a>
       <a href="#bilder">Bilder</a>
-      <a href="#beta">Beta</a>
       <a href="#tipps">Steuerung</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -39,7 +40,7 @@
     <div class="hero-shade"></div>
     <div class="wrap hero-content">
       <img class="hero-logo" src="assets/images/logo-sm.png" alt="Human After All" />
-      <p class="hero-lead">Survival in einer verlassenen Küstenregion. Allein oder zusammen mit Freunden.</p>
+      <p class="hero-lead">Bau dir eine Basis, such dir zusammen, was du brauchst, und halte durch, was andere vorhaben. Allein oder mit Freunden.</p>
       <div class="hero-actions">
         <a href="#download" class="btn">Playtest herunterladen</a>
         <a href="https://discord.gg/Yp3UGKtpbr" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
@@ -51,88 +52,99 @@
   <section class="section" id="spiel">
     <div class="wrap about">
       <div>
-        <p class="eyebrow">Das Spiel</p>
-        <h2>Ein Soloprojekt</h2>
+        <p class="eyebrow">Über das Projekt</p>
+        <h2>Von einer Person gemacht</h2>
       </div>
       <div class="about-text">
-        <p>Human After All ist ein Survival-Spiel, das ich alleine entwickle. Du startest mit nichts in einer bewaldeten Küstenregion, suchst Essen, Wasser, Kleidung und Waffen, baust dir eine Basis und versuchst, gegen Infizierte, Kälte und andere Spieler zu überleben.</p>
-        <p>Das Spiel ist in einer frühen Testphase. Die Playtest-Versionen hier sind zum Ausprobieren mit Freunden gedacht – Fehler gehören dazu, Rückmeldungen helfen sehr.</p>
+        <p>Human After All ist mein eigenes Spiel. Die Ideen, die Welt und wie sich alles anfühlen soll, kommen von mir und aus dem, was mich inspiriert. Umgesetzt habe ich es mit Hilfe von KI-Werkzeugen. Dahinter stehen kein Studio und kein Publisher, nur ich.</p>
+        <p>Ich finanziere das Projekt selbst. Es ist kein großes Versprechen, sondern ein Spiel, an dem ich Schritt für Schritt weiterbaue. Der Playtest ist zum Ausprobieren mit Freunden da. Fehler gehören in dieser Phase dazu.</p>
+        <p><span data-needs-channel>Wenn du helfen willst, gib mir Feedback auf Twitch oder YouTube.</span> Was gut ist, was nervt und was fehlt, hilft mir am meisten.</p>
+        <div class="social">
+          <a data-link="twitch" href="https://www.twitch.tv/smoothhead_" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Twitch</a>
+          <a data-link="youtube" href="https://www.youtube.com/@SMOOTHHEAD" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://discord.gg/Yp3UGKtpbr" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Discord</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section section-tight" id="features">
     <div class="wrap">
-      <p class="eyebrow">Features</p>
-      <h2>Was im Spiel steckt</h2>
+      <p class="eyebrow">Im Spiel</p>
+      <h2>Was dich erwartet</h2>
+    </div>
+
+    <div class="wrap row">
+      <div class="row-media"><img src="assets/shots/base-c4.jpg" alt="Basis aus Metallblech bei Nacht, an der Tür blinkt eine C4-Ladung rot" loading="lazy" /></div>
+      <div class="row-text">
+        <h3>Basisbau und Raiden</h3>
+        <p>Du fällst Bäume, sägst Bretter und baust dir Stück für Stück eine Basis: Fundamente, Wände, Türen, Decken und Treppen. Später verstärkst du sie mit Metallblech.</p>
+        <p>Andere können sie aufsprengen. Türen sind die Schwachstelle, Wände halten deutlich mehr aus.</p>
+        <p class="more"><a href="basisbau.html">Basisbau im Detail</a><a href="raiden.html">Raiden im Detail</a></p>
+      </div>
+    </div>
+
+    <div class="wrap row row-flip">
+      <div class="row-media"><img src="assets/shots/airdrop.jpg" alt="Versorgungskiste am Fallschirm über einem Feld im Morgenlicht" loading="lazy" /></div>
+      <div class="row-text">
+        <h3>Loot und Airdrops</h3>
+        <p>Was du brauchst, liegt in Schubladen, Schränken, Garagen und Kofferräumen, aber nicht im Überfluss. Waffen sind selten.</p>
+        <p>Ab und zu überfliegt ein Transportflugzeug die Gegend und wirft eine Kiste am Fallschirm ab. Mit Signalrauch kannst du selbst einen Abwurf anfordern.</p>
+        <p class="more"><a href="loot.html">Loot und Airdrops im Detail</a></p>
+      </div>
     </div>
 
     <div class="wrap row">
       <div class="row-media"><img src="assets/shots/police.jpg" alt="Polizeiwagen im Wald" loading="lazy" /></div>
       <div class="row-text">
-        <span class="tag">Neu in v0.3</span>
+        <span class="tag">Seit v0.3</span>
         <h3>Fahrzeuge</h3>
-        <p>Sieben fahrbare Fahrzeugtypen, vom Kleinwagen über Transporter und Polizeiwagen bis zum Linienbus. Tür öffnen, einsteigen, Zündung an, Gänge schalten.</p>
+        <p>Sieben Fahrzeugtypen, vom Kleinwagen über Transporter und Polizeiwagen bis zum Linienbus. Einsteigen, Zündung an, selbst schalten.</p>
         <ul class="list">
-          <li>Polizeiwagen mit Sirene und Blaulicht</li>
-          <li>Im Bus laufen Mitfahrer frei herum, während einer fährt</li>
-          <li>Unfälle hinterlassen Spuren: Stoßstangen und Lichter fallen ab</li>
-          <li>Der Kühler kann lecken – mit Klebeband oder Epoxid flicken, Wasser nachfüllen, mit dem Kanister tanken</li>
+          <li>Im Bus können Mitfahrer herumlaufen, während einer fährt</li>
+          <li>Unfälle hinterlassen Spuren, Teile fallen ab</li>
+          <li>Ein leckender Kühler lässt sich flicken, Wasser und Sprit nachfüllen</li>
         </ul>
       </div>
     </div>
 
     <div class="wrap row row-flip">
-      <div class="row-media"><img src="assets/shots/town.jpg" alt="Ortschaft im Wald von oben" loading="lazy" /></div>
+      <div class="row-media"><img src="assets/shots/night-house.jpg" alt="Wohnhaus bei Nacht mit beleuchteten Fenstern" loading="lazy" /></div>
       <div class="row-text">
         <h3>Die Welt</h3>
-        <p>Eine große Waldregion an der Küste mit Dörfern, Tankstellen, Höfen und Strand. Häuser, Garagen und Autos lassen sich durchsuchen.</p>
+        <p>Eine große Küstenregion mit Wäldern, Dörfern, Höfen, Tankstellen und Strand. Fast jedes Haus lässt sich betreten und durchsuchen.</p>
         <ul class="list">
-          <li>Wechselndes Wetter mit Regen und Sturm</li>
-          <li>Tag und Nacht – nachts brauchst du eine Taschenlampe</li>
-          <li>Schwimmen im Meer</li>
-          <li>Versorgungsabwürfe aus dem Transportflugzeug</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="wrap row">
-      <div class="row-media"><img src="assets/shots/storm.jpg" alt="Straße bei Sturm" loading="lazy" /></div>
-      <div class="row-text">
-        <h3>Überleben</h3>
-        <p>Hunger, Durst und Körpertemperatur musst du im Blick behalten. Nässe und Kälte setzen dir zu, Lebensmittel verderben.</p>
-        <ul class="list">
-          <li>Beeren und Pilze sammeln, Dosen und Wasser finden</li>
-          <li>Kleidung schützt vor Kälte, Helme und Westen vor Treffern</li>
-          <li>Infizierte in der ganzen Welt</li>
+          <li>Tag und Nacht, Regen und Sturm</li>
+          <li>Hunger, Durst und Kälte im Blick behalten</li>
+          <li>Ein Schrank kann zum Versteck werden</li>
         </ul>
       </div>
     </div>
 
     <div class="wrap cards">
-      <article class="card">
+      <a class="card card-link" href="basisbau.html">
         <h4>Bauen</h4>
-        <p>Bäume fällen, Stämme sägen, Bretter herstellen. Fundamente, Wände, Türrahmen und Decken setzen und von Holz auf Metallblech aufwerten. Zugang per Schloss und Berechtigung.</p>
-      </article>
-      <article class="card">
+        <p>Bauteile Stufe für Stufe mit dem Hammer hochziehen, bis zum Metallblech. Werkbank, Codeschloss und Rechte für deine Gruppe.</p>
+      </a>
+      <a class="card card-link" href="raiden.html">
         <h4>Raiden</h4>
-        <p>Sprengsatz und C4 öffnen fremde Basen. Türen sind die Schwachstelle, Wände halten deutlich mehr aus.</p>
-      </article>
-      <article class="card">
-        <h4>Waffen</h4>
-        <p>AKM, G36C, MP5 mit Anbauteilen, Pistole und Doppelflinte. Dazu Handgranaten, Rauchgranaten und Nahkampf.</p>
-      </article>
+        <p>Sprengsatz und C4, mit Zeitzünder oder per Funk ausgelöst.</p>
+      </a>
+      <a class="card card-link" href="loot.html">
+        <h4>Loot</h4>
+        <p>Häuser, Garagen, Autos, Märkte und Versorgungsabwürfe.</p>
+      </a>
       <article class="card">
         <h4>Bergbau</h4>
-        <p>Mit der Spitzhacke Felsbrocken abbauen, Erz sammeln und im Schmelzofen weiterverarbeiten.</p>
+        <p>Mit der Spitzhacke Felsbrocken abbauen, Erz im Schmelzofen zu Metallblech machen.</p>
       </article>
       <article class="card">
         <h4>Zusammen spielen</h4>
-        <p>Beitreten per Lobby-Code über Steam, ohne Router-Einstellungen. Gruppen mit Namen, Entfernung und Lebensbalken.</p>
+        <p>Beitreten per Lobby-Code über Steam. Gruppen mit Namen, Entfernung und Lebensbalken.</p>
       </article>
       <article class="card">
-        <h4>Sprachchat</h4>
-        <p>Spieler in der Nähe hören dich direkt. Über das Funkgerät erreichst du alle auf demselben Kanal.</p>
+        <h4>Sprachchat und Funk</h4>
+        <p>Spieler in der Nähe hören dich direkt. Mit dem Funkgerät erreichst du alle auf deinem Kanal.</p>
       </article>
     </div>
   </section>
@@ -142,29 +154,34 @@
       <p class="eyebrow">Bilder</p>
       <h2>Aus dem Spiel</h2>
       <p class="sub">Aufnahmen aus der aktuellen Version.</p>
-      <div class="gallery" id="gallery">
+      <div class="gallery" data-lightbox>
+        <a href="assets/shots/night-house.jpg" class="g g-wide"><img src="assets/shots/night-house.jpg" alt="Wohnhaus bei Nacht" loading="lazy" /></a>
+        <a href="assets/shots/airdrop.jpg" class="g"><img src="assets/shots/airdrop.jpg" alt="Airdrop im Morgenlicht" loading="lazy" /></a>
+        <a href="assets/shots/c4-door.jpg" class="g"><img src="assets/shots/c4-door.jpg" alt="C4 an einer Basistür" loading="lazy" /></a>
+        <a href="assets/shots/night-bungalow.jpg" class="g"><img src="assets/shots/night-bungalow.jpg" alt="Bungalow bei Nacht mit Auto" loading="lazy" /></a>
+        <a href="assets/shots/bus-side.jpg" class="g"><img src="assets/shots/bus-side.jpg" alt="Bus im Abendlicht" loading="lazy" /></a>
         <a href="assets/shots/town.jpg" class="g g-wide"><img src="assets/shots/town.jpg" alt="Ortschaft von oben" loading="lazy" /></a>
+        <a href="assets/shots/base-c4.jpg" class="g"><img src="assets/shots/base-c4.jpg" alt="Basis bei Nacht" loading="lazy" /></a>
         <a href="assets/shots/bus.jpg" class="g"><img src="assets/shots/bus.jpg" alt="Linienbus" loading="lazy" /></a>
         <a href="assets/shots/sedan.jpg" class="g"><img src="assets/shots/sedan.jpg" alt="Limousine und Bus" loading="lazy" /></a>
-        <a href="assets/shots/van.jpg" class="g"><img src="assets/shots/van.jpg" alt="Transporter" loading="lazy" /></a>
-        <a href="assets/shots/bus-side.jpg" class="g"><img src="assets/shots/bus-side.jpg" alt="Bus im Abendlicht" loading="lazy" /></a>
+        <a href="assets/shots/storm.jpg" class="g"><img src="assets/shots/storm.jpg" alt="Straße bei Sturm" loading="lazy" /></a>
       </div>
     </div>
   </section>
 
   <section class="section section-alt" id="beta">
     <div class="wrap">
-      <p class="eyebrow">Beta</p>
-      <h2>Was dich erwartet</h2>
-      <p class="sub">Das hier ist eine frühe Testversion.</p>
+      <p class="eyebrow">Playtest</p>
+      <h2>Stand der Dinge</h2>
+      <p class="sub">Eine frühe Version. Vieles läuft, manches noch nicht rund.</p>
       <div class="cols">
         <div>
-          <h4>Funktioniert</h4>
+          <h4>Läuft</h4>
           <ul class="list">
             <li>Koop über Steam mit Lobby-Code, zu dritt getestet</li>
             <li>Plündern, Inventar, Kleidung, Waffen</li>
             <li>Basisbau mit Holz und Metall, Raiden</li>
-            <li>Fahrzeuge fahren, Schäden, Tanken</li>
+            <li>Fahrzeuge, Schäden, Tanken</li>
             <li>Wetter, Tag und Nacht, Sprachchat</li>
           </ul>
         </div>
@@ -172,13 +189,13 @@
           <h4>Noch wackelig</h4>
           <ul class="list">
             <li>Bugs und Abstürze sind möglich</li>
-            <li>Reparaturen am Auto und der Bus mit Mitfahrern sind neu und kaum getestet</li>
+            <li>Reparaturen am Auto und der Bus mit Mitfahrern sind neu</li>
             <li>Braucht einen spieletauglichen PC</li>
-            <li>Mit neuen Versionen kann sich der Fortschritt ändern</li>
+            <li>Mit neuen Versionen kann sich der Spielstand ändern</li>
           </ul>
         </div>
         <div>
-          <h4>Als Nächstes</h4>
+          <h4>Geplant</h4>
           <ul class="list">
             <li>Mehr Waffen-Animationen</li>
             <li>Herstellen an der Werkbank</li>
@@ -266,12 +283,12 @@
         <p class="eyebrow">Tipps</p>
         <h2>Für den Anfang</h2>
         <ul class="tips">
-          <li><strong>Zusammen starten.</strong> Bildet direkt mit <kbd>P</kbd> eine Gruppe – dann seht ihr euch auch auf Entfernung.</li>
+          <li><strong>Zusammen starten.</strong> Bildet direkt mit <kbd>P</kbd> eine Gruppe, dann seht ihr euch auch auf Entfernung.</li>
           <li><strong>Autos stehen am Strand.</strong> Am Spawn South-Beach parken alle Fahrzeugtypen nebeneinander, weitere stehen in den Orten.</li>
-          <li><strong>Kühler im Blick.</strong> Nach Treffern oder Unfällen verliert das Auto Wasser. Motorhaube auf, flicken, Wasserflasche drauf.</li>
+          <li><strong>Früh Holz sammeln.</strong> Eine kleine Hütte mit Tür und Schloss reicht am Anfang, um Sachen sicher abzulegen.</li>
           <li><strong>Nicht frieren.</strong> Nasse Kleidung kühlt aus. Bei Regen und nachts warm anziehen.</li>
           <li><strong>Funkgerät mitnehmen.</strong> In die Hand nehmen, mit <kbd>G</kbd> einschalten, das Mausrad wechselt den Kanal.</li>
-          <li><strong>Türen sichern.</strong> Beim Raiden fällt die Tür zuerst – baut dahinter eine zweite.</li>
+          <li><strong>Türen doppeln.</strong> Beim Raiden fällt die Tür zuerst. Eine zweite Tür dahinter kostet Angreifer mehr Sprengstoff.</li>
         </ul>
       </div>
     </div>
@@ -289,8 +306,16 @@
           <p>Nein. Der Playtest ist kostenlos.</p>
         </details>
         <details>
+          <summary>Wer macht das Spiel?</summary>
+          <p>Eine einzelne Person. Ideen und Gestaltung kommen von mir, bei der Umsetzung helfen KI-Werkzeuge. Das Projekt finanziere ich selbst.</p>
+        </details>
+        <details>
+          <summary>Wie kann ich helfen?</summary>
+          <p>Spielen und ehrlich sagen, was du denkst<span data-needs-channel>, am liebsten auf Twitch oder YouTube</span>. Fehler kannst du auch im <a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener">Discord</a> melden.</p>
+        </details>
+        <details>
           <summary>Brauche ich Steam?</summary>
-          <p>Zum Zusammenspielen per Lobby-Code ja – ein kostenloses Konto reicht. Das Spiel selbst gibt es nur hier, nicht im Steam-Shop.</p>
+          <p>Zum Zusammenspielen per Lobby-Code ja, ein kostenloses Konto reicht. Das Spiel selbst gibt es nur hier, nicht im Steam-Shop.</p>
         </details>
         <details>
           <summary>Wie viele können zusammen spielen?</summary>
@@ -299,10 +324,6 @@
         <details>
           <summary>Meine Freunde können nicht beitreten.</summary>
           <p>Prüft, ob bei allen Steam läuft und alle dieselbe Version haben. Beim Code sind O/0 und I/1 egal. Hilft das nicht, schickt die Datei <code>Player.log</code> aus <code>%USERPROFILE%\AppData\LocalLow\DefaultCompany\Human  After All</code> im Discord.</p>
-        </details>
-        <details>
-          <summary>Wo melde ich Fehler?</summary>
-          <p>Am besten im <a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener">Discord</a> – kurz beschreiben, was passiert ist, gern mit Screenshot.</p>
         </details>
         <details>
           <summary>Gibt es eine Mac- oder Konsolenversion?</summary>
@@ -317,29 +338,18 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <img src="assets/images/logo-sm.png" alt="Human After All" class="footer-logo" />
-    <p>Ein Soloprojekt. In Entwicklung.</p>
-    <a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener">Discord</a>
+    <p>Ein Spiel von einer Person. Selbst finanziert, in Entwicklung.</p>
+    <nav class="footer-links" aria-label="Kanäle">
+      <a data-link="twitch" href="https://www.twitch.tv/smoothhead_" target="_blank" rel="noopener">Twitch</a>
+      <a data-link="youtube" href="https://www.youtube.com/@SMOOTHHEAD" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://discord.gg/Yp3UGKtpbr" target="_blank" rel="noopener">Discord</a>
+    </nav>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
 
+<script src="site.js"></script>
 <script src="download.js"></script>
-<script>
-  (function () {
-    var nav = document.getElementById('nav'), t = document.getElementById('navToggle'), links = document.getElementById('navLinks');
-    t.addEventListener('click', function () { var o = nav.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
-    links.addEventListener('click', function () { nav.classList.remove('open'); t.setAttribute('aria-expanded', false); });
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    var lb = document.getElementById('lightbox'), img = lb.querySelector('img');
-    document.getElementById('gallery').addEventListener('click', function (e) {
-      var a = e.target.closest('a'); if (!a) return; e.preventDefault();
-      img.src = a.href; img.alt = a.querySelector('img').alt; lb.hidden = false;
-    });
-    lb.addEventListener('click', function () { lb.hidden = true; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
-  })();
-</script>
 </body>
 </html>
