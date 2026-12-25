@@ -16,16 +16,16 @@
    ═══════════════════════════════════════════════════════════ */
 window.HAA_DOWNLOAD = {
   repo: "smoothedmoth859/humanafterall",
-  tag: "v0.4",
+  tag: "v1.1",
   setup: "HumanAfterAll_Setup.bat",
   files: [
-    "HumanAfterAll_v0.4.zip.001",
-    "HumanAfterAll_v0.4.zip.002",
+    "HumanAfterAll_v1.1.zip.001",
+    "HumanAfterAll_v1.1.zip.002",
     "Installieren.bat"
   ],
   url: "",
-  version: "v0.4 Playtest",
-  size: "2.5 GB"
+  version: "v1.1 Playtest",
+  size: "2.2 GB"
 };
 
 (function () {
