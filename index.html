@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Human After All – Survival-Spiel · Playtest</title>
-  <meta name="description" content="Human After All ist ein Survival-Spiel von einer einzelnen Person: Basen bauen, raiden, Fahrzeuge, Airdrops. Kostenloser Playtest für Windows, zusammen spielbar mit Freunden." />
+  <meta name="description" content="Human After All ist ein Survival-Spiel von einer einzelnen Person: Basen bauen, raiden, Autos, Airdrops. Dazu sechs Spielmodi mit Freunden, vom Rennen bis zum letzten Überlebenden. Kostenloser Playtest für Windows." />
   <meta property="og:title" content="Human After All – Playtest" />
-  <meta property="og:description" content="Basen bauen, raiden, Fahrzeuge, Airdrops. Ein Spiel von einer Person, kostenloser Playtest für Windows." />
-  <meta property="og:image" content="assets/shots/night-house.jpg" />
+  <meta property="og:description" content="Überleben auf einer verlassenen Insel oder sechs Spielmodi mit Freunden. Ein Spiel von einer Person, kostenloser Playtest für Windows." />
+  <meta property="og:image" content="assets/shots/heli.jpg" />
   <link rel="icon" href="assets/images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,8 @@
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-logo" aria-label="Human After All – Startseite"><img src="assets/images/logo-sm.png" alt="Human After All" /></a>
     <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
-      <a href="#spiel">Das Spiel</a>
+      <a href="modi.html">Spielmodi</a>
+      <a href="#features">Überleben</a>
       <a href="basisbau.html">Basisbau</a>
       <a href="raiden.html">Raiden</a>
       <a href="loot.html">Loot &amp; Airdrops</a>
@@ -36,16 +37,44 @@
 <main id="top">
 
   <section class="hero">
-    <img class="hero-bg" src="assets/shots/forest.jpg" alt="" />
+    <video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="assets/shots/heli.jpg" aria-hidden="true"><source src="assets/video/hero.mp4" type="video/mp4" /></video>
     <div class="hero-shade"></div>
     <div class="wrap hero-content">
       <img class="hero-logo" src="assets/images/logo-sm.png" alt="Human After All" />
-      <p class="hero-lead">Bau dir eine Basis, such dir zusammen, was du brauchst, und halte durch, was andere vorhaben. Allein oder mit Freunden.</p>
+      <p class="hero-lead">Eine Insel, ein Virus, und du bist noch da. Bau dir eine Basis, plündere Häuser, schraub an Autos. Oder tritt mit Freunden in sechs Spielmodi an.</p>
       <div class="hero-actions">
         <a href="#download" class="btn">Playtest herunterladen</a>
         <a href="https://discord.gg/Yp3UGKtpbr" class="btn btn-ghost" target="_blank" rel="noopener">Discord</a>
       </div>
-      <p class="hero-meta"><span id="heroVersion">v1.1</span> · Windows 10/11 · kostenlos</p>
+      <p class="hero-meta"><span id="heroVersion">v1.1</span> · Windows 10/11 · kostenlos · im Spiel aufgenommen</p>
+    </div>
+  </section>
+
+  <section class="section section-modes" id="modi">
+    <div class="wrap">
+      <p class="eyebrow">Mit Freunden</p>
+      <h2>Sechs Spielmodi</h2>
+      <p class="sub">Eine Runde statt eines Abends. Ihr stellt die Regeln in der Lobby ein und stimmt ab, was als Nächstes kommt.</p>
+    </div>
+    <div class="wrap modes">
+      <a class="mode mode-big" href="modi.html#royale"><img src="assets/shots/modus-royale.jpg" alt="Transportflugzeug über der Insel" loading="lazy" /><div><h3>Letzter Überlebender</h3><p>Abspringen, Ausrüstung suchen, dem Gas entkommen. Wer übrig bleibt, wird vom Hubschrauber abgeholt.</p></div></a>
+      <a class="mode mode-big" href="modi.html#rennen"><img src="assets/shots/modus-race.jpg" alt="Autos am Startgerüst des Rennens" loading="lazy" /><div><h3>Rennen: Dead Mile</h3><p>Zehn Strecken über die Landstraßen. Preisgeld verdienen, Auto tunen, noch eine Runde.</p></div></a>
+      <a class="mode" href="modi.html#jagd"><img src="assets/shots/modus-chase.jpg" alt="Limousine flieht vor einem Streifenwagen" loading="lazy" /><div><h3>Verfolgungsjagd</h3><p>Einer flieht, die anderen jagen ihn mit Blaulicht.</p></div></a>
+      <a class="mode" href="modi.html#polizei"><img src="assets/shots/modus-cops.jpg" alt="Zwei Streifenwagen mit Blaulicht sperren die Straße" loading="lazy" /><div><h3>Polizei gegen Gangster</h3><p>Zwei Teams, eine kleine Stadt, jede Runde neue Rollen.</p></div></a>
+      <a class="mode" href="modi.html#basis"><img src="assets/shots/modus-defend.jpg" alt="Basis mit Bretterzaun im Wald" loading="lazy" /><div><h3>Basis verteidigen</h3><p>Ein Trupp in der Basis, einer mit einem Van voll C4.</p></div></a>
+      <a class="mode" href="modi.html#bombe"><img src="assets/shots/modus-bomb.jpg" alt="Streifenwagen zwischen Wohnhäusern" loading="lazy" /><div><h3>Bombe</h3><p>Legen oder entschärfen, dazwischen einkaufen.</p></div></a>
+    </div>
+  </section>
+
+  <section class="story" id="geschichte">
+    <img class="story-bg" src="assets/shots/heli-seite.jpg" alt="" loading="lazy" />
+    <div class="story-shade"></div>
+    <div class="wrap story-in">
+      <p class="eyebrow">Was passiert ist</p>
+      <h2>Lyssa-9</h2>
+      <p>VARKHOLT ist eine private Militärfirma. In einer Klinik auf der Insel suchte sie nach Soldaten ohne Angst und ohne Schmerz. Der neunte Stamm arbeitete zu schnell, und die nötigen Tests strich man, weil ein Käufer schon einen Termin hatte.</p>
+      <p>Um 02:14 Uhr wurde Testperson 9-31 für tot erklärt. Kurz nach halb vier stand sie wieder auf.</p>
+      <p class="story-end">Die Hubschrauber fliegen noch immer. Nicht alle kommen zurück.</p>
     </div>
   </section>
 
@@ -70,8 +99,8 @@
 
   <section class="section section-tight" id="features">
     <div class="wrap">
-      <p class="eyebrow">Im Spiel</p>
-      <h2>Was dich erwartet</h2>
+      <p class="eyebrow">Überleben</p>
+      <h2>Die offene Welt</h2>
     </div>
 
     <div class="wrap row">
@@ -89,7 +118,7 @@
       <div class="row-text">
         <h3>Loot und Airdrops</h3>
         <p>Was du brauchst, liegt in Schubladen, Schränken, Garagen und Kofferräumen, aber nicht im Überfluss. Waffen sind selten.</p>
-        <p>Ab und zu überfliegt ein Transportflugzeug die Gegend und wirft eine Kiste am Fallschirm ab. Mit Signalrauch kannst du selbst einen Abwurf anfordern.</p>
+        <p>Ab und zu überfliegt ein Transportflugzeug die Gegend und wirft eine Kiste am Fallschirm ab. Manchmal zieht auch ein rauchender Hubschrauber über die Insel und stürzt irgendwo ab. Wer zuerst dort ist, findet mehr als sonst.</p>
         <p class="more"><a href="loot.html">Loot und Airdrops im Detail</a></p>
       </div>
     </div>
@@ -97,13 +126,14 @@
     <div class="wrap row">
       <div class="row-media"><img src="assets/shots/police.jpg" alt="Polizeiwagen im Wald" loading="lazy" /></div>
       <div class="row-text">
-        <span class="tag">Seit v0.3</span>
+        <span class="tag">Neu: Panzerbleche</span>
         <h3>Fahrzeuge</h3>
-        <p>Sieben Fahrzeugtypen, vom Kleinwagen über Transporter und Polizeiwagen bis zum Linienbus. Einsteigen, Zündung an, selbst schalten.</p>
+        <p>Neun Fahrzeugtypen, vom Kleinwagen bis zu Linienbus und Löschfahrzeug. Einsteigen, Zündung an, selbst schalten.</p>
         <ul class="list">
-          <li>Im Bus können Mitfahrer herumlaufen, während einer fährt</li>
+          <li>Räder wechseln, Reifen flicken, Turbolader einbauen, lackieren</li>
+          <li>Aus Blech baust du Panzerplatten mit Sehschlitz und schraubst sie vor jede Scheibe einzeln</li>
+          <li>Im Laderaum und im Bus können Mitfahrer herumlaufen, während einer fährt</li>
           <li>Unfälle hinterlassen Spuren, Teile fallen ab</li>
-          <li>Ein leckender Kühler lässt sich flicken, Wasser und Sprit nachfüllen</li>
         </ul>
       </div>
     </div>
@@ -112,10 +142,11 @@
       <div class="row-media"><img src="assets/shots/night-house.jpg" alt="Wohnhaus bei Nacht mit beleuchteten Fenstern" loading="lazy" /></div>
       <div class="row-text">
         <h3>Die Welt</h3>
-        <p>Eine große Küstenregion mit Wäldern, Dörfern, Höfen, Tankstellen und Strand. Fast jedes Haus lässt sich betreten und durchsuchen.</p>
+        <p>Eine große Insel mit Wäldern, Flüssen, Dörfern, Höfen, Tankstellen und Strand. Fast jedes Haus lässt sich betreten und durchsuchen.</p>
         <ul class="list">
           <li>Tag und Nacht, Regen und Sturm</li>
-          <li>Hunger, Durst und Kälte im Blick behalten</li>
+          <li>Hunger, Durst, Kälte und Verletzungen im Blick behalten</li>
+          <li>Nachts helfen Taschenlampe, Helmlampe oder Nachtsichtgerät</li>
           <li>Ein Schrank kann zum Versteck werden</li>
         </ul>
       </div>
@@ -153,18 +184,21 @@
     <div class="wrap">
       <p class="eyebrow">Bilder</p>
       <h2>Aus dem Spiel</h2>
-      <p class="sub">Aufnahmen aus der aktuellen Version.</p>
+      <p class="sub">Alle Aufnahmen stammen direkt aus dem Spiel.</p>
       <div class="gallery" data-lightbox>
-        <a href="assets/shots/night-house.jpg" class="g g-wide"><img src="assets/shots/night-house.jpg" alt="Wohnhaus bei Nacht" loading="lazy" /></a>
-        <a href="assets/shots/airdrop.jpg" class="g"><img src="assets/shots/airdrop.jpg" alt="Airdrop im Morgenlicht" loading="lazy" /></a>
-        <a href="assets/shots/c4-door.jpg" class="g"><img src="assets/shots/c4-door.jpg" alt="C4 an einer Basistür" loading="lazy" /></a>
-        <a href="assets/shots/night-bungalow.jpg" class="g"><img src="assets/shots/night-bungalow.jpg" alt="Bungalow bei Nacht mit Auto" loading="lazy" /></a>
-        <a href="assets/shots/bus-side.jpg" class="g"><img src="assets/shots/bus-side.jpg" alt="Bus im Abendlicht" loading="lazy" /></a>
-        <a href="assets/shots/town.jpg" class="g g-wide"><img src="assets/shots/town.jpg" alt="Ortschaft von oben" loading="lazy" /></a>
-        <a href="assets/shots/base-c4.jpg" class="g"><img src="assets/shots/base-c4.jpg" alt="Basis bei Nacht" loading="lazy" /></a>
-        <a href="assets/shots/bus.jpg" class="g"><img src="assets/shots/bus.jpg" alt="Linienbus" loading="lazy" /></a>
-        <a href="assets/shots/sedan.jpg" class="g"><img src="assets/shots/sedan.jpg" alt="Limousine und Bus" loading="lazy" /></a>
-        <a href="assets/shots/storm.jpg" class="g"><img src="assets/shots/storm.jpg" alt="Straße bei Sturm" loading="lazy" /></a>
+        <a href="assets/shots/flugzeug.jpg" class="g g-wide"><img src="assets/shots/flugzeug.jpg" alt="Transportflugzeug von VARKHOLT über dem Meer" loading="lazy" /></a>
+        <a href="assets/shots/heli-flares.jpg" class="g"><img src="assets/shots/heli-flares.jpg" alt="Hubschrauber wirft Täuschkörper ab" loading="lazy" /></a>
+        <a href="assets/shots/biss.jpg" class="g"><img src="assets/shots/biss.jpg" alt="Ein Zombie packt zu" loading="lazy" /></a>
+        <a href="assets/shots/werkstatt.jpg" class="g"><img src="assets/shots/werkstatt.jpg" alt="Umgebaute Limousine in der Werkstatt von Dead Mile" loading="lazy" /></a>
+        <a href="assets/shots/karte.jpg" class="g"><img src="assets/shots/karte.jpg" alt="Papierkarte von Blackpine County" loading="lazy" /></a>
+        <a href="assets/shots/panzerblech.jpg" class="g"><img src="assets/shots/panzerblech.jpg" alt="Limousine mit Panzerblech vor den Scheiben" loading="lazy" /></a>
+        <a href="assets/shots/gps.jpg" class="g"><img src="assets/shots/gps.jpg" alt="GPS-Gerät mit Geländekarte" loading="lazy" /></a>
+        <a href="assets/shots/heli-kabine.jpg" class="g"><img src="assets/shots/heli-kabine.jpg" alt="Blick aus der offenen Tür des Hubschraubers" loading="lazy" /></a>
+        <a href="assets/shots/night-house.jpg" class="g"><img src="assets/shots/night-house.jpg" alt="Wohnhaus bei Nacht" loading="lazy" /></a>
+        <a href="assets/shots/town.jpg" class="g"><img src="assets/shots/town.jpg" alt="Kleinstadt" loading="lazy" /></a>
+        <a href="assets/shots/forest.jpg" class="g"><img src="assets/shots/forest.jpg" alt="Wald" loading="lazy" /></a>
+        <a href="assets/shots/airdrop.jpg" class="g"><img src="assets/shots/airdrop.jpg" alt="Abwurfkiste am Fallschirm im Abendlicht" loading="lazy" /></a>
+        <a href="assets/shots/police.jpg" class="g"><img src="assets/shots/police.jpg" alt="Streifenwagen im Wald" loading="lazy" /></a>
       </div>
     </div>
   </section>
@@ -178,18 +212,20 @@
         <div>
           <h4>Läuft</h4>
           <ul class="list">
-            <li>Koop über Steam mit Lobby-Code, zu dritt getestet</li>
-            <li>Plündern, Inventar, Kleidung, Waffen</li>
+            <li>Zusammen spielen über Steam, mit Code oder offener Lobby</li>
+            <li>Sechs Spielmodi mit einstellbaren Regeln und Abstimmung</li>
+            <li>Plündern, Inventar, Kleidung, Rüstung, Waffen</li>
             <li>Basisbau mit Holz und Metall, Raiden</li>
-            <li>Fahrzeuge, Schäden, Tanken</li>
-            <li>Wetter, Tag und Nacht, Sprachchat</li>
+            <li>Fahrzeuge, Schäden, Reparatur, Panzerblech, Tuning im Rennen</li>
+            <li>Wetter, Tag und Nacht, Sprachchat, sechs Sprachen</li>
           </ul>
         </div>
         <div>
           <h4>Noch wackelig</h4>
           <ul class="list">
             <li>Bugs und Abstürze sind möglich</li>
-            <li>Reparaturen am Auto und der Bus mit Mitfahrern sind neu</li>
+            <li>Filmszenen, Computer-Mitspieler und Warteplätze sind frisch eingebaut</li>
+            <li>Mit mehr als vier Leuten wurde noch wenig getestet</li>
             <li>Braucht einen spieletauglichen PC</li>
             <li>Mit neuen Versionen kann sich der Spielstand ändern</li>
           </ul>
@@ -197,10 +233,11 @@
         <div>
           <h4>Geplant</h4>
           <ul class="list">
-            <li>Mehr Waffen-Animationen</li>
-            <li>Herstellen an der Werkbank</li>
-            <li>Verbände und Heilung</li>
-            <li>Autowracks am Straßenrand</li>
+            <li>Mitspieler vom Computer in allen Modi (in „Polizei gegen Gangster“ und „Bombe“ gibt es sie schon)</li>
+            <li>Hausüberfall mit Geisel oder Tresor</li>
+            <li>Bunker und Labor von VARKHOLT auf der Insel</li>
+            <li>Mehr Waffen, Werkzeuge und Gegenstände</li>
+            <li>Weitere Orte auf der Karte</li>
           </ul>
         </div>
       </div>
@@ -216,6 +253,7 @@
           <span class="badge" id="ptVersion">v1.1 Playtest</span>
           <span>Windows 10/11 · 64-bit</span>
           <span id="ptSize">2.2 GB</span>
+          <span id="ptDate"></span>
         </div>
         <a href="#download" class="btn btn-lg is-disabled" id="ptDownloadBtn" aria-disabled="true">Spiel herunterladen</a>
         <p class="note" id="ptNote">Lädt <strong>HumanAfterAll_Setup.bat</strong>. Ein Doppelklick darauf lädt das Spiel, entpackt es und legt eine Verknüpfung auf den Desktop.</p>
@@ -247,7 +285,7 @@
         </li>
         <li>
           <h4>Beitreten</h4>
-          <p>Freunde tippen den Code unten links ins Feld „Lobby-Code“ und klicken „Beitreten“. Im Spiel mit <kbd>P</kbd> eine Gruppe bilden.</p>
+          <p>Freunde tippen den Code unten links ins Feld „Lobby-Code“ und klicken „Beitreten“. Offene Lobbys stehen auch in der Liste. Im Spiel mit <kbd>P</kbd> eine Gruppe bilden.</p>
         </li>
       </ol>
     </div>
@@ -319,7 +357,7 @@
         </details>
         <details>
           <summary>Wie viele können zusammen spielen?</summary>
-          <p>Der Playtest ist für kleine Gruppen gedacht und zu dritt getestet.</p>
+          <p>Der Playtest ist für kleine Gruppen gedacht. Das Rennen nimmt bis zu zehn Fahrer an, mit so vielen wurde aber noch nicht getestet.</p>
         </details>
         <details>
           <summary>Meine Freunde können nicht beitreten.</summary>

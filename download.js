@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    HUMAN AFTER ALL — Playtest download
-   After uploading a new build as a GitHub release, edit only these values:
+   The page takes the newest GitHub release by itself (see "newest" below).
+   These values are only the fallback, if GitHub does not answer:
      repo     your GitHub "name/repository", e.g. "maxmuster/humanafterall-website"
      tag      the release tag, e.g. "v0.2"
      files    the files attached to that release (parts + installer)
@@ -77,6 +78,38 @@ window.HAA_DOWNLOAD = {
     var hv = document.getElementById('heroVersion');
     if (hv && cfg.tag) hv.textContent = cfg.tag;
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
-  else apply();
+  /* Takes the newest published release by itself: as soon as a new version is online on GitHub
+     (with the setup file and all parts), the button and the version number follow. If GitHub does
+     not answer, the values above are used. */
+  function newest() {
+    var cfg = window.HAA_DOWNLOAD || {};
+    var repo = (cfg.repo || '').replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
+    if (cfg.url || !repo || !window.fetch) return;
+    var key = 'haa_release', kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { kept = null; }
+    if (kept && Date.now() - kept.at < 600000) { use(kept.rel); return; }
+    fetch('https://api.github.com/repos/' + repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (!r || !r.tag_name || !r.assets) return;
+        var rel = { tag: r.tag_name, date: r.published_at, files: r.assets.filter(function (a) { return a.state === 'uploaded'; }).map(function (a) { return { n: a.name, s: a.size }; }) };
+        try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), rel: rel })); } catch (e) { /* private window */ }
+        use(rel);
+      })
+      .catch(function () { /* offline: keep the values above */ });
+  }
+  function use(rel) {
+    var cfg = window.HAA_DOWNLOAD, names = rel.files.map(function (f) { return f.n; });
+    var parts = rel.files.filter(function (f) { return /\.zip\.\d+$/.test(f.n); });
+    if (names.indexOf(cfg.setup) < 0 || !parts.length) return;   // not complete yet
+    cfg.tag = rel.tag;
+    cfg.version = rel.tag + ' Playtest';
+    cfg.files = parts.map(function (f) { return f.n; }).sort().concat(names.indexOf('Installieren.bat') >= 0 ? ['Installieren.bat'] : []);
+    cfg.size = (parts.reduce(function (s, f) { return s + f.s; }, 0) / 1e9).toFixed(1).replace('.', ',') + ' GB';
+    var d = document.getElementById('ptDate');
+    if (d && rel.date) d.textContent = 'vom ' + new Date(rel.date).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply(); newest(); });
+  else { apply(); newest(); }
 })();
